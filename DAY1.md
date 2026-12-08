@@ -67,6 +67,13 @@ Belum selesai:
 - APK preview UI lengkap.
 - Dashboard build control.
 
+Phase 2 owner settings tambahan yang sudah tersedia:
+
+- QRIS string dan opening cash.
+- Cashier account create/update/delete.
+- Password hashing Laravel.
+- Permission capability dasar (`transaction.create`, `receipt.print`, `report.view`, `report.cost`, `catalog.manage`).
+
 ### Phase 3 — APK template dan local POS
 
 Status: **parsial; belum memenuhi Definition of Done**.

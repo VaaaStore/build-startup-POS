@@ -23,9 +23,9 @@
     - [x] Store create/update form with ownership validation
     - [x] Feature tests guest access, store creation, cross-owner protection
     - [ ] Google OAuth integration test with real provider credentials
-    - [ ] Product & Category CRUD
-    - [ ] QRIS settings & Cashier Account management
-    - [ ] APK preview & Snapshot generator
+    - [x] Product & Category CRUD
+    - [x] QRIS settings, opening cash, Cashier Account management, dan permission capability dasar
+    - [x] APK config snapshot generator dan endpoint download
     - [ ] Dashboard build control
 - [/] Phase 3: APK template & local POS
     - [x] Menyalin template POS lama ke `pos-template/`

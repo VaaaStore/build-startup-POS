@@ -7,6 +7,7 @@ use App\Models\BuildEntitlement;
 use Illuminate\Support\Facades\Auth;
 use App\Services\ConfigSnapshotService;
 use App\Http\Controllers\OwnerCatalogController;
+use App\Http\Controllers\OwnerSettingsController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -89,6 +90,11 @@ Route::middleware(['auth'])->group(function () {
     })->name('stores.update');
 
     Route::get('/catalog', [OwnerCatalogController::class, 'index'])->name('catalog.index');
+    Route::get('/settings', [OwnerSettingsController::class, 'edit'])->name('settings.index');
+    Route::put('/settings/store', [OwnerSettingsController::class, 'updateStore'])->name('settings.store');
+    Route::post('/cashiers', [OwnerSettingsController::class, 'storeCashier'])->name('cashiers.store');
+    Route::put('/cashiers/{cashier}', [OwnerSettingsController::class, 'updateCashier'])->name('cashiers.update');
+    Route::delete('/cashiers/{cashier}', [OwnerSettingsController::class, 'destroyCashier'])->name('cashiers.destroy');
     Route::post('/categories', [OwnerCatalogController::class, 'storeCategory'])->name('categories.store');
     Route::put('/categories/{category}', [OwnerCatalogController::class, 'updateCategory'])->name('categories.update');
     Route::delete('/categories/{category}', [OwnerCatalogController::class, 'destroyCategory'])->name('categories.destroy');
