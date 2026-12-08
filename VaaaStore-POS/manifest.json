@@ -1,0 +1,21 @@
+{
+  "name": "Kasir UMKM",
+  "short_name": "Kasir",
+  "description": "Sistem POS UMKM sederhana",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1943eb",
+  "theme_color": "#1943eb",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
