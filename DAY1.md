@@ -73,6 +73,7 @@ Phase 2 owner settings tambahan yang sudah tersedia:
 - Cashier account create/update/delete.
 - Password hashing Laravel.
 - Permission capability dasar (`transaction.create`, `receipt.print`, `report.view`, `report.cost`, `catalog.manage`).
+- Effective website role resolver: `DEVELOPER` dari `DEVELOPER_EMAILS`, `PREMIUM` dari entitlement aktif, fallback `USER`.
 
 ### Phase 3 — APK template dan local POS
 

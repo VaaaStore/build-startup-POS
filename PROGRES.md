@@ -26,6 +26,7 @@
     - [x] Product & Category CRUD
     - [x] QRIS settings, opening cash, Cashier Account management, dan permission capability dasar
     - [x] APK config snapshot generator dan endpoint download
+    - [x] Effective website role resolver: `DEVELOPER` dari `DEVELOPER_EMAILS`, `PREMIUM` dari entitlement aktif, fallback `USER`
     - [ ] Dashboard build control
 - [/] Phase 3: APK template & local POS
     - [x] Menyalin template POS lama ke `pos-template/`
@@ -63,5 +64,5 @@ Keputusan produk:
 - Perubahan konfigurasi wajib melalui APK baru.
 - Build tambahan wajib melalui entitlement/kuota premium; tidak ada bypass dari APK.
 
-Validasi terakhir: XAMPP PHP 8.2 PHPUnit 13 tests, 51 assertions — PASS. Node snapshot tests dan syntax checks — PASS. Foto offline serta verifikasi hash kasir offline masih terbuka karena belum ada verifier bcrypt/Argon2 bundel atau kontrak aset terotorisasi.
+Validasi terakhir: XAMPP PHP 8.2 PHPUnit 18 tests, 64 assertions — PASS. Node snapshot tests dan syntax checks — PASS. Role efektif website sudah diuji; foto offline serta verifikasi hash kasir offline masih terbuka karena belum ada verifier bcrypt/Argon2 bundel atau kontrak aset terotorisasi.
 

@@ -45,6 +45,7 @@
         @endif
         @if(!$store)
             <div class="card">
+                <p><span class="badge">Paket: {{ $user->effectiveRole() }}</span></p>
                 <h2>Buat toko pertama</h2>
                 <p>Data ini menjadi identitas aplikasi kasir dan struk.</p>
                 <form action="{{ route('stores.store') }}" method="POST">
@@ -86,7 +87,7 @@
 
             <div class="card">
                 <h3>Kuota Build APK Anda</h3>
-                <p>Status: <b>{{ strtoupper($entitlement->status) }}</b></p>
+                <p>Status: <b>{{ $user->effectiveRole() }}</b></p>
                 @if($entitlement->status === 'free')
                     <p>Sisa Kuota: <b>{{ 1 - $entitlement->lifetime_used }}</b> (1 kali build seumur hidup)</p>
                 @else

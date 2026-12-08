@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Services\ConfigSnapshotService;
 use App\Http\Controllers\OwnerCatalogController;
 use App\Http\Controllers\OwnerSettingsController;
+use App\Services\UserRoleService;
 
 Route::get('/', function () {
     return view('welcome');
@@ -32,7 +33,7 @@ Route::get('/auth/google/callback', function () {
             'email' => $googleUser->getEmail(),
             'avatar' => $googleUser->getAvatar(),
             'email_verified_at' => now(),
-            'role' => 'owner',
+            'role' => 'user',
         ]);
 
         // Ensure user has build entitlement
@@ -44,6 +45,8 @@ Route::get('/auth/google/callback', function () {
             'monthly_used' => 0,
             'lifetime_used' => 0,
         ]);
+
+        $user->update(['role' => app(UserRoleService::class)->resolve($user) === 'DEVELOPER' ? 'developer' : (app(UserRoleService::class)->resolve($user) === 'PREMIUM' ? 'premium' : 'user')]);
 
         Auth::login($user);
 

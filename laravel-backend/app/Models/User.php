@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Services\UserRoleService;
 
 class User extends Authenticatable
 {
@@ -38,7 +39,17 @@ class User extends Authenticatable
 
     public function isDeveloper(): bool
     {
-        return $this->role === 'developer';
+        return app(UserRoleService::class)->resolve($this) === 'DEVELOPER';
+    }
+
+    public function effectiveRole(): string
+    {
+        return app(UserRoleService::class)->resolve($this);
+    }
+
+    public function isPremium(): bool
+    {
+        return $this->effectiveRole() === 'PREMIUM';
     }
 
     public function isOwner(): bool
