@@ -156,16 +156,22 @@ node --check script.js — PASS
 4. Tambahkan browser automation untuk import, login, permission, foto, reload IndexedDB, dan transaksi.
 5. Jangan mulai Phase 4 sebelum gap keamanan dan persistence Phase 3 ditutup.
 
-## Keputusan yang belum boleh diasumsikan
+## Keputusan produk yang sudah ditetapkan
 
-- Username/password atau username/PIN kasir.
-- APK multi-device atau device-bound.
-- Update konfigurasi melalui build baru atau paket import.
+- Website memakai Google OIDC/ID token terverifikasi server; aplikasi membuat session/token sendiri. Role website: `DEVELOPER`, `PREMIUM`, `USER`.
+- APK memakai login lokal `username + password`; password diverifikasi terhadap kredensial lokal yang aman.
+- Satu APK boleh dipasang pada banyak perangkat.
+- Isi/configuration APK immutable setelah import; kasir tidak dapat mengubah konfigurasi toko.
+- Perubahan produk, permission, QRIS, atau identitas toko wajib melalui APK baru.
+- Build APK wajib melewati entitlement/kuota; user harus upgrade premium melalui proses manual yang ditentukan sebelum build tambahan.
+
+## Keputusan yang masih terbuka
+
 - Backup manual atau sinkronisasi antarperangkat.
-- Periode premium.
-- Target Android final.
+- Periode premium: kalender bulanan atau 30 hari.
+- Target Android final dan arsitektur CPU.
 - Lokasi build worker publik.
 
 ## Status jujur
 
-Phase 1 foundation selesai. Phase 2 dan Phase 3 masih parsial. Project belum menghasilkan APK installable dan belum boleh masuk Phase 4 sebelum login kasir offline, foto offline, browser test, dan persistence end-to-end selesai.
+Phase 1 foundation selesai. Phase 2 dan Phase 3 masih parsial. Project belum menghasilkan APK installable dan belum boleh masuk Phase 4 sebelum login kasir offline, foto offline, browser test, dan persistence end-to-end selesai. Keputusan produk untuk autentikasi, multi-device, dan konfigurasi immutable sudah ditetapkan.

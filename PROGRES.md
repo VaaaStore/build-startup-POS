@@ -56,5 +56,12 @@ Catatan Phase 3: template tetap web offline berbasis IndexedDB. Backend snapshot
 
 Catatan: Google OAuth belum diuji live tanpa credentials di `.env`; tidak ada secret di repository.
 
+Keputusan produk:
+- Website memakai Google OIDC/ID token terverifikasi server, lalu session/token aplikasi. Role: `DEVELOPER`, `PREMIUM`, `USER`.
+- APK memakai login lokal `username + password`.
+- APK boleh dipasang pada banyak perangkat; konfigurasi di APK immutable setelah import.
+- Perubahan konfigurasi wajib melalui APK baru.
+- Build tambahan wajib melalui entitlement/kuota premium; tidak ada bypass dari APK.
+
 Validasi terakhir: XAMPP PHP 8.2 PHPUnit 13 tests, 51 assertions — PASS. Node snapshot tests dan syntax checks — PASS. Foto offline serta verifikasi hash kasir offline masih terbuka karena belum ada verifier bcrypt/Argon2 bundel atau kontrak aset terotorisasi.
 
