@@ -1,0 +1,46 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.testing.example
+
+# Dependencies
+**/vendor/
+**/node_modules/
+composer.phar
+
+# Laravel generated/runtime files
+**/.phpunit.result.cache
+**/storage/app/*
+**/storage/framework/cache/*
+**/storage/framework/sessions/*
+**/storage/framework/testing/*
+**/storage/framework/views/*
+**/storage/logs/*
+**/bootstrap/cache/*.php
+**/public/build/
+**/public/hot
+
+# Local databases and database exports
+**/database/*.sqlite
+**/database/*.sqlite-* 
+*.sql
+*.sql.gz
+
+# Build and test artifacts
+**/coverage/
+**/playwright-report/
+**/test-results/
+**/.cache/
+*.apk
+*.aab
+*.log
+
+# IDE/OS files
+.vscode/
+.idea/
+.fleet/
+.phpunit.cache/
+.DS_Store
+Thumbs.db
+desktop.ini

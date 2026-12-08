@@ -1,0 +1,60 @@
+# PROGRES.md
+
+- [x] Phase 0: Audit dan spesifikasi
+    - [x] Baca AGENT.md
+    - [x] Keputusan OPEN DECISIONS (Diterima)
+    - [x] Audit repository `https://github.com/VaaaStore/POS`
+    - [x] Inventaris fitur dan dependensi (UI/JS Vanilla, IndexedDB, QRIS logic)
+    - [x] Identifikasi komponen yang dapat digunakan kembali (logika POS & UI)
+    - [x] Usulan struktur proyek (monorepo/folder terpisah)
+    - [x] Diagram alur Owner Builder -> API -> Build Queue -> APK -> Cashier
+    - [x] Finalisasi OPEN DECISIONS
+- [x] Phase 1: Laravel foundation
+    - [x] Setup project Laravel (`laravel-backend`)
+    - [x] Konfigurasi database MariaDB/SQLite & `.env.example`
+    - [x] Migrations users, stores, categories, products, cashier_accounts, build_entitlements, build_jobs, audit_logs
+    - [x] Eloquent models & relationships
+    - [x] Unit test entitlement (5 tests, 7 assertions)
+- [/] Phase 2: Owner Builder website
+    - [x] Install `laravel/socialite`
+    - [x] Google Login route & callback; auto-provision user/free entitlement
+    - [x] Welcome view with Google Login button
+    - [x] Dashboard view with store status & quota
+    - [x] Store create/update form with ownership validation
+    - [x] Feature tests guest access, store creation, cross-owner protection
+    - [ ] Google OAuth integration test with real provider credentials
+    - [ ] Product & Category CRUD
+    - [ ] QRIS settings & Cashier Account management
+    - [ ] APK preview & Snapshot generator
+    - [ ] Dashboard build control
+- [/] Phase 3: APK template & local POS
+    - [x] Menyalin template POS lama ke `pos-template/`
+    - [x] Menetapkan metadata template: Android minimum API 29 (Android 10), schema config v1
+    - [x] Menambahkan `config.schema.json` untuk snapshot konfigurasi toko
+    - [x] Menambahkan contoh snapshot `config.snapshot.example.json`
+    - [x] Menambahkan validator runnable `validate-config.mjs`
+    - [x] Integrasi snapshot Laravel ke template (service, endpoint download, kategori/produk/QRIS/kasir/permission)
+    - [x] Test integrasi snapshot terhadap kontrak template (10 tests, 29 assertions total)
+    - [x] Product & Category CRUD website
+    - [x] Upload, preview, dan penghapusan foto produk pada storage lokal privat
+    - [x] Validasi harga jual, HPP, stok, barcode, kategori, dan ownership
+    - [x] Snapshot diperluas dengan stok; hash akun kasir tetap terpisah dari password website
+    - [x] Test CRUD, foto, validasi, ownership, relasi, dan snapshot
+    - [/] Phase 3 Tahap 3: importer snapshot v1 ke template, validasi runtime, katalog/identitas/QRIS/produk aktif, persistence IndexedDB
+    - [x] Test loader snapshot valid, rusak, versi berbeda, kosong, dan permission dasar
+    - [/] Login kasir UI, lockout, dan capability checks dasar; verifikasi bcrypt/Argon2 masih membutuhkan endpoint backend authenticated
+    - [ ] Migrasi penyimpanan transaksi ke SQLite native Android
+    - [ ] Build APK installable dengan Capacitor
+    - [ ] Login kasir username/password, permission capability
+    - [ ] Checkout, stok, laporan kas, backup/restore native
+    - [ ] Printer Bluetooth ESC/POS
+
+Catatan Phase 3: template tetap web offline berbasis IndexedDB. Backend snapshot kini membawa `is_active`. Verifikasi bcrypt/Argon2 memakai endpoint `/auth/cashier/verify`, tetapi endpoint tersebut belum tersedia; foto privat offline juga belum selesai karena snapshot belum membawa endpoint/otorisasi foto. Belum mengklaim APK installable atau SQLite native.
+- [ ] Phase 4: APK Build Engine & Entitlement Queue
+- [ ] Phase 5: Bluetooth Printer integration
+- [ ] Phase 6: Developer Panel & Hardening
+
+Catatan: Google OAuth belum diuji live tanpa credentials di `.env`; tidak ada secret di repository.
+
+Validasi terakhir: XAMPP PHP 8.2 PHPUnit 13 tests, 51 assertions — PASS. Node snapshot tests dan syntax checks — PASS. Foto offline serta verifikasi hash kasir offline masih terbuka karena belum ada verifier bcrypt/Argon2 bundel atau kontrak aset terotorisasi.
+
