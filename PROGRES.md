@@ -63,6 +63,8 @@ Keputusan produk:
 - APK boleh dipasang pada banyak perangkat; konfigurasi di APK immutable setelah import.
 - Perubahan konfigurasi wajib melalui APK baru.
 - Build tambahan wajib melalui entitlement/kuota premium; tidak ada bypass dari APK.
+- Premium berlaku 30 hari sejak aktivasi.
+- Free quota berlaku 1 build per akun Google.
 
 Validasi terakhir: XAMPP PHP 8.2 PHPUnit 18 tests, 64 assertions — PASS. Node snapshot tests dan syntax checks — PASS. Role efektif website sudah diuji; foto offline serta verifikasi hash kasir offline masih terbuka karena belum ada verifier bcrypt/Argon2 bundel atau kontrak aset terotorisasi.
 

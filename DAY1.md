@@ -169,7 +169,8 @@ node --check script.js — PASS
 ## Keputusan yang masih terbuka
 
 - Backup manual atau sinkronisasi antarperangkat.
-- Periode premium: kalender bulanan atau 30 hari.
+- Periode premium: **30 hari sejak aktivasi**.
+- Free quota: **1 build per akun Google**.
 - Target Android final dan arsitektur CPU.
 - Lokasi build worker publik.
 
