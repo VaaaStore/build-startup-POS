@@ -9,6 +9,8 @@ use App\Services\ConfigSnapshotService;
 use App\Http\Controllers\OwnerCatalogController;
 use App\Http\Controllers\OwnerSettingsController;
 use App\Services\UserRoleService;
+use App\Http\Controllers\GoogleAuthController;
+use Illuminate\Support\Facades\RateLimiter;
 
 Route::get('/', function () {
     return view('welcome');
@@ -18,43 +20,18 @@ Route::get('/auth/google', function () {
     return Socialite::driver('google')->redirect();
 })->name('auth.google');
 
-Route::get('/login', function () {
-    return redirect()->route('auth.google');
-})->name('login');
+Route::get('/login', fn () => redirect()->route('auth.google'))->name('login');
 
-Route::get('/auth/google/callback', function () {
+Route::get('/auth/google/callback', function (GoogleAuthController $controller) {
+    $key = 'google-login:'.request()->ip();
+    abort_unless(RateLimiter::attempt($key, 10, fn () => true, 60), 429, 'Terlalu banyak percobaan login.');
     try {
-        $googleUser = Socialite::driver('google')->stateless()->user();
-        
-        $user = User::updateOrCreate([
-            'google_sub' => $googleUser->getId(),
-        ], [
-            'name' => $googleUser->getName(),
-            'email' => $googleUser->getEmail(),
-            'avatar' => $googleUser->getAvatar(),
-            'email_verified_at' => now(),
-            'role' => 'user',
-        ]);
-
-        // Ensure user has build entitlement
-        BuildEntitlement::firstOrCreate([
-            'user_id' => $user->id,
-        ], [
-            'status' => 'free',
-            'monthly_limit' => 1,
-            'monthly_used' => 0,
-            'lifetime_used' => 0,
-        ]);
-
-        $user->update(['role' => app(UserRoleService::class)->resolve($user) === 'DEVELOPER' ? 'developer' : (app(UserRoleService::class)->resolve($user) === 'PREMIUM' ? 'premium' : 'user')]);
-
-        Auth::login($user);
-
-        return redirect('/dashboard');
-    } catch (\Exception $e) {
+        return $controller->callback(Socialite::driver('google')->stateless()->user());
+    } catch (\Throwable $e) {
+        report($e);
         return redirect('/?error=google_login_failed');
     }
-})->name('auth.google.callback');
+})->middleware('throttle:10,1')->name('auth.google.callback');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
