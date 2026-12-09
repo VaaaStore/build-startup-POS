@@ -4,7 +4,7 @@
   "description": "",
   "main": "jsqr.js",
   "scripts": {
-    "test": "node snapshot-loader.test.mjs && node cashier-verifier.test.mjs && node validate-config.mjs config.snapshot.example.json && node --check script.js && node --check snapshot-loader.js"
+    "test": "node snapshot-loader.test.mjs && node cashier-verifier.test.mjs && node pos-domain.test.mjs && node validate-config.mjs config.snapshot.example.json && node --check script.js && node --check snapshot-loader.js"
   },
   "keywords": [],
   "author": "",

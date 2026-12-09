@@ -128,7 +128,7 @@ const A={
  cart:cartSheet,x:close,print:()=>print(),
  pm:i=>{S.pm=i;cartSheet()},qk:i=>{$("#cash").value=i;cashChk()},
   fin:async()=>{if(!can("transaction.create"))return tst("Akses transaksi ditolak.");const rows=cartRows();if(rows.some(r=>r.q>Number(r.p.stock??Infinity)))return tst("Stok tidak mencukupi.");const T=tot(),cash=S.pm==="Tunai"?+($("#cash").value.replace(/\D/g,"")):T,d=new Date(),t0=d.setHours(0,0,0,0),k=S.txs.filter(x=>x.t>=t0).length+1,ymd=new Date().toISOString().slice(2,10).replace(/-/g,"");
-  const t={id:Date.now(),no:`S${ymd}-${String(k).padStart(3,"0")}`,t:Date.now(),items:rows.map(r=>({n:r.p.name,p:r.p.price,c:r.p.cost_price??0,q:r.q})),total:T,m:S.pm,cash,by:S.role==="O"?"Pemilik":"Kasir"};
+  const t={id:Date.now(),no:`S${ymd}-${String(k).padStart(3,"0")}`,t:Date.now(),status:"completed",session_id:S.cfg.cashSession?.id||null,items:rows.map(r=>({n:r.p.name,p:r.p.price,c:r.p.cost_price??0,q:r.q})),total:T,m:S.pm,cash,by:S.role==="O"?"Pemilik":"Kasir"};
   const previous=rows.map(r=>({p:r.p,stock:r.p.stock}));rows.forEach(r=>{if(Number.isFinite(Number(r.p.stock)))r.p.stock-=r.q});S.txs.push(t);try{await txPut(t);await saveProds()}catch(error){S.txs.pop();previous.forEach(x=>{x.p.stock=x.stock});return tst("Transaksi gagal disimpan.")}S.cart={};grid();bar();rcSheet(t)},
  rc:i=>rcSheet(S.txs.find(t=>String(t.id)===i)),
   pform:i=>{if(!can("catalog.manage"))return tst("Akses katalog ditolak.");pform(i)},

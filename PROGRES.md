@@ -74,5 +74,5 @@ Keputusan produk:
 - Premium berlaku 30 hari sejak aktivasi.
 - Free quota berlaku 1 build per akun Google.
 
-Validasi Day 2: PHPUnit 31 tests, 100 assertions — PASS. Snapshot loader, config validator, bcrypt verifier, JavaScript syntax, and npm audit — PASS. Backup/restore ZIP and local media Blob are implemented. Cash session/refund/void, browser automation, SQLite/Capacitor, and real APK artifact remain open.
+Validasi Day 3: PHPUnit 31 tests, 100 assertions — PASS. Frontend npm test (snapshot, bcrypt, POS domain, validator, syntax) — PASS. npm audit — 0 vulnerabilities. POS domain contract now covers report/session/refund invariants; browser UI integration, foto offline, browser automation, SQLite/Capacitor, and real APK artifact remain open.
 
