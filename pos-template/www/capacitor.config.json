@@ -1,0 +1,8 @@
+{
+  "appId": "com.usahakita.pos",
+  "appName": "UsahaKita POS",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

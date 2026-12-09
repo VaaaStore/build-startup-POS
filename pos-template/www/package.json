@@ -1,0 +1,23 @@
+{
+  "name": "pos-template",
+  "version": "1.0.0",
+  "description": "",
+  "main": "jsqr.js",
+  "scripts": {
+    "test": "node snapshot-loader.test.mjs && node cashier-verifier.test.mjs && node pos-domain.test.mjs && node validate-config.mjs config.snapshot.example.json && node --check script.js && node --check snapshot-loader.js",
+    "cap:sync": "node sync-web-assets.mjs && npx cap sync android"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "bcryptjs": "3.0.3"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}
