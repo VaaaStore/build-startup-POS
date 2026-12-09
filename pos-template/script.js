@@ -8,9 +8,9 @@ const TINT=["#a9b8ff","#8ddef5","#e9ff67","#cfd8ff"],tint=s=>TINT[[...s].reduce(
 let db=null;
 const open=()=>new Promise((ok,no)=>{const r=indexedDB.open("pos-umkm",1);r.onupgradeneeded=()=>{r.result.createObjectStore("kv");r.result.createObjectStore("tx",{keyPath:"id"})};r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>no(r.error)});
 const dbx=(s,m,f)=>db?new Promise((ok,no)=>{const t=db.transaction(s,m),r=f(t.objectStore(s));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}):Promise.resolve();
-const kvGet=k=>dbx("kv","readonly",o=>o.get(k)),kvSet=(k,v)=>dbx("kv","readwrite",o=>o.put(v,k)).catch(()=>{});
+const kvGet=k=>dbx("kv","readonly",o=>o.get(k)),kvSet=(k,v)=>dbx("kv","readwrite",o=>o.put(v,k));
 const saveCfg=()=>kvSet("cfg",S.cfg),saveProds=()=>kvSet("prods",S.prods);
-const txPut=v=>dbx("tx","readwrite",o=>o.put(v)).catch(()=>{});
+const txPut=v=>dbx("tx","readwrite",o=>o.put(v));
 const hash=async p=>{try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("pos:"+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch{return"p:"+p}};
 /* ---------- gambar ---------- */
 const shrink=(f,max=500)=>new Promise(r=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,max/i.width),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL("image/jpeg",.8))};i.onerror=()=>r(null);i.src=u});

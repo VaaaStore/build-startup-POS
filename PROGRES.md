@@ -56,7 +56,10 @@
     - [ ] Printer Bluetooth ESC/POS
 
 Catatan Phase 3: template tetap web offline berbasis IndexedDB. Backend aktual memakai bcrypt; `bcryptjs` v3.0.3 BSD-3-Clause dibundel lokal tanpa CDN untuk verifikasi offline browser/WebView. Argon2 belum dibutuhkan karena bukan driver backend aktual. Foto privat offline, browser automation, dan SQLite/Capacitor belum selesai.
-- [ ] Phase 4: APK Build Engine & Entitlement Queue
+- [/] Phase 4: APK Build Engine & Entitlement Queue
+    - [x] Queued `BuildApkJob` lifecycle boundary
+    - [x] Worker failure returns reserved quota safely
+    - [ ] Capacitor/Android SDK/Gradle/JDK and real APK artifact
 - [ ] Phase 5: Bluetooth Printer integration
 - [ ] Phase 6: Developer Panel & Hardening
 
@@ -71,5 +74,5 @@ Keputusan produk:
 - Premium berlaku 30 hari sejak aktivasi.
 - Free quota berlaku 1 build per akun Google.
 
-Validasi terakhir: XAMPP PHP 8.2 PHPUnit 31 tests, 100 assertions — PASS. Template loader/config/syntax/bcrypt verifier tests — PASS. Checkout prototype memvalidasi stok, mengurangi stok IndexedDB, dan menyimpan HPP item. Foto offline, browser automation, dan SQLite/Capacitor masih terbuka.
+Validasi Day 2: PHPUnit 31 tests, 100 assertions — PASS. Snapshot loader, config validator, bcrypt verifier, JavaScript syntax, and npm audit — PASS. Backup/restore ZIP and local media Blob are implemented. Cash session/refund/void, browser automation, SQLite/Capacitor, and real APK artifact remain open.
 

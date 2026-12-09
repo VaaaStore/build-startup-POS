@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\BuildApkJob;
 use App\Models\BuildJob;
 use App\Services\BuildControlService;
 use Illuminate\Http\RedirectResponse;
@@ -19,7 +20,8 @@ class BuildController extends Controller
     {
         $store = auth()->user()->stores()->firstOrFail();
         try {
-            $builds->create(auth()->user(), $store);
+            $job = $builds->create(auth()->user(), $store);
+            BuildApkJob::dispatch($job->id);
             return back()->with('success', 'Build masuk antrean. APK generator belum dijalankan.');
         } catch (\Throwable $e) {
             return back()->withErrors($e->getMessage());
