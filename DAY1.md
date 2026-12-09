@@ -100,6 +100,7 @@ Belum selesai:
 - Browser automation dan reload test.
 - Cash session/opening cash/laporan kas.
 - Transaction item snapshot untuk HPP/stok historis.
+- Checkout prototype sekarang memvalidasi dan mengurangi stok IndexedDB serta menyimpan HPP item.
 - SQLite native.
 - Capacitor/APK installable.
 - Printer Bluetooth ESC/POS.

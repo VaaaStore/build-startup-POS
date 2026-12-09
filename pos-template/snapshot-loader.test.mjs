@@ -18,4 +18,8 @@ assert.equal(normalizeSnapshot(valid).cashiers[0].permissions.includes('report.c
 assert.equal(hasPermission(normalizeSnapshot(valid).cashiers[0], 'transaction.create'), true);
 assert.equal(hasPermission({ permissions: [] }, 'report.cost'), false);
 assert.equal(normalizeSnapshot({ ...valid, cashiers: [{ ...valid.cashiers[0], is_active: false }] }).cashiers[0].is_active, false);
+const normalized = normalizeSnapshot(valid);
+assert.equal(normalized.products[0].stock, 10);
+assert.equal(normalized.products[0].cost_price, 5000);
+assert.equal(normalized.products[0].on, true);
 console.log('Snapshot loader tests: PASS');

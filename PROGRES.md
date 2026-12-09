@@ -48,6 +48,7 @@
     - [/] Phase 3 Tahap 3: importer snapshot v1 ke template, validasi runtime, katalog/identitas/QRIS/produk aktif, persistence IndexedDB
     - [x] Test loader snapshot valid, rusak, versi berbeda, kosong, dan permission dasar
     - [/] Login kasir UI, lockout, dan capability checks dasar; verifikasi bcrypt/Argon2 masih membutuhkan endpoint backend authenticated
+    - [x] Checkout prototype: validasi stok, pengurangan stok IndexedDB, dan snapshot HPP pada transaction item
     - [ ] Migrasi penyimpanan transaksi ke SQLite native Android
     - [ ] Build APK installable dengan Capacitor
     - [ ] Login kasir username/password, permission capability
@@ -70,5 +71,5 @@ Keputusan produk:
 - Premium berlaku 30 hari sejak aktivasi.
 - Free quota berlaku 1 build per akun Google.
 
-Validasi terakhir: XAMPP PHP 8.2 PHPUnit 31 tests, 100 assertions — PASS. Phase 2A developer authorization, premium lifecycle, 30-day period, quota display, dan audit log sudah diuji. Foto offline serta verifikasi hash kasir offline masih terbuka.
+Validasi terakhir: XAMPP PHP 8.2 PHPUnit 31 tests, 100 assertions — PASS. Template snapshot loader, config validator, dan syntax checks — PASS. Checkout prototype memvalidasi stok, mengurangi stok IndexedDB, dan menyimpan HPP item. Foto offline, browser automation, serta verifikasi hash kasir offline masih terbuka.
 
