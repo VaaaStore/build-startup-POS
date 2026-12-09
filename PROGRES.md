@@ -27,6 +27,7 @@
     - [x] QRIS settings, opening cash, Cashier Account management, dan permission capability dasar
     - [x] APK config snapshot generator dan endpoint download
     - [x] Effective website role resolver: `DEVELOPER` dari `DEVELOPER_EMAILS`, `PREMIUM` dari entitlement aktif, fallback `USER`
+    - [x] EntitlementService: reservasi atomic, periode starts/expires, release saat build gagal, riwayat pada `build_jobs`
     - [ ] Dashboard build control
 - [/] Phase 3: APK template & local POS
     - [x] Menyalin template POS lama ke `pos-template/`
@@ -66,5 +67,5 @@ Keputusan produk:
 - Premium berlaku 30 hari sejak aktivasi.
 - Free quota berlaku 1 build per akun Google.
 
-Validasi terakhir: XAMPP PHP 8.2 PHPUnit 18 tests, 64 assertions — PASS. Node snapshot tests dan syntax checks — PASS. Role efektif website sudah diuji; foto offline serta verifikasi hash kasir offline masih terbuka karena belum ada verifier bcrypt/Argon2 bundel atau kontrak aset terotorisasi.
+Validasi terakhir: XAMPP PHP 8.2 PHPUnit 24 tests, 79 assertions — PASS. Entitlement reservation tests mencakup free, premium 20, developer unlimited, starts/expires, failure release, dan duplicate reservation. Node snapshot tests dan syntax checks — PASS. Foto offline serta verifikasi hash kasir offline masih terbuka.
 

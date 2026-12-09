@@ -35,21 +35,11 @@ class BuildEntitlement extends Model
 
     public function canBuild(): bool
     {
-        if ($this->status === 'developer') {
-            return true;
-        }
-
-        if ($this->status === 'free') {
-            return $this->lifetime_used < 1;
-        }
-
-        if ($this->status === 'premium') {
-            if ($this->expires_at && now()->greaterThan($this->expires_at)) {
-                return false;
-            }
-            return $this->monthly_used < $this->monthly_limit;
-        }
-
-        return false;
+        $now = now();
+        if ($this->starts_at && $now->lessThan($this->starts_at)) return false;
+        if ($this->expires_at && $now->greaterThan($this->expires_at)) return false;
+        if ($this->status === 'developer') return true;
+        if ($this->status === 'free') return $this->lifetime_used < 1;
+        return $this->status === 'premium' && $this->monthly_used < $this->monthly_limit;
     }
 }

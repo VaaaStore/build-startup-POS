@@ -41,4 +41,9 @@ class Store extends Model
     {
         return $this->hasMany(CashierAccount::class);
     }
+
+    public function buildJobs(): HasMany
+    {
+        return $this->hasMany(BuildJob::class);
+    }
 }
