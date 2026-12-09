@@ -24,7 +24,7 @@ class GoogleAuthValidationTest extends TestCase
         $google = new SocialiteUser;
         $google->setRaw(['id' => 'sub-2', 'email' => 'user@example.com', 'name' => 'User', 'verified_email' => true])->map(['id' => 'sub-2', 'email' => 'user@example.com', 'name' => 'User']);
         $response = app(GoogleAuthController::class)->callback($google);
-        $response->assertRedirect('/dashboard');
+        $this->assertSame(url('/dashboard'), $response->getTargetUrl());
         $this->assertDatabaseHas('users', ['google_sub' => 'sub-2', 'email' => 'user@example.com']);
         $this->assertDatabaseCount('build_entitlements', 1);
     }
