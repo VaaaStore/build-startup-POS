@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\BuildEntitlement;
 use App\Models\User;
+use App\Models\Store;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -19,6 +20,15 @@ class DeveloperPanelTest extends TestCase
         BuildEntitlement::create(['user_id' => $user->id, 'status' => 'free']);
         $this->actingAs($developer)->get('/developer')->assertOk();
         $this->actingAs($user)->get('/developer')->assertForbidden();
+    }
+
+    public function test_developer_can_open_owner_dashboard(): void
+    {
+        config(['services.developer_emails' => ['dev@example.com']]);
+        $developer = User::factory()->create(['email' => 'dev@example.com']);
+        Store::create(['user_id' => $developer->id, 'name' => 'Developer Store']);
+
+        $this->actingAs($developer)->get('/dashboard')->assertOk()->assertViewIs('dashboard');
     }
 
     public function test_developer_can_activate_renew_and_deactivate_premium_with_audit(): void

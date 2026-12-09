@@ -18,8 +18,9 @@
 - [/] Phase 2: Owner Builder website
     - [x] Install `laravel/socialite`
     - [x] Google Login route & callback; auto-provision user/free entitlement
-    - [x] Welcome view with Google Login button
-    - [x] Dashboard view with store status & quota
+    - [x] Welcome/landing view with Google Login button and responsive brand design
+    - [x] Onboarding setup toko pertama dengan route `POST /stores`
+    - [x] Dashboard owner dengan desain referensi dan statistik konfigurasi backend
     - [x] Store create/update form with ownership validation
     - [x] Feature tests guest access, store creation, cross-owner protection
     - [ ] Google OAuth integration test with real provider credentials
@@ -30,7 +31,7 @@
     - [x] EntitlementService: reservasi atomic, periode starts/expires, release saat build gagal, riwayat pada `build_jobs`
     - [x] Google OAuth hardening dasar: verified email, valid subject/email, rate limit callback, session regeneration
     - [x] Snapshot immutable saat build: JSON + SHA-256, ownership, entitlement reservation, riwayat/status build
-    - [ ] Dashboard build control
+    - [x] Dashboard build control: halaman build, submit queue, riwayat, detail snapshot/status
     - [x] Phase 2A: Developer panel, premium activation/renewal/deactivation, 30-day period, audit log, server-side developer middleware
 - [/] Phase 3: APK template & local POS
     - [x] Menyalin template POS lama ke `pos-template/`
@@ -50,7 +51,7 @@
     - [x] Login kasir offline bcrypt Laravel dengan `bcryptjs` lokal, lockout, logout, dan permission session dasar
     - [x] Checkout prototype: validasi stok, pengurangan stok IndexedDB, dan snapshot HPP pada transaction item
     - [ ] Migrasi penyimpanan transaksi ke SQLite native Android
-    - [ ] Build APK installable dengan Capacitor
+    - [x] Build APK debug installable dengan Capacitor/Gradle; diuji pada LDPlayer dan HP
     - [ ] Login kasir username/password, permission capability
     - [ ] Checkout, stok, laporan kas, backup/restore native
     - [ ] Printer Bluetooth ESC/POS
@@ -59,7 +60,8 @@ Catatan Phase 3: template tetap web offline berbasis IndexedDB. Backend aktual m
 - [/] Phase 4: APK Build Engine & Entitlement Queue
     - [x] Queued `BuildApkJob` lifecycle boundary
     - [x] Worker failure returns reserved quota safely
-    - [ ] Capacitor/Android SDK/Gradle/JDK and real APK artifact
+    - [x] Capacitor/Android SDK/Gradle/JDK dan artifact debug APK lokal
+    - [ ] Worker server nyata: snapshot injection, Gradle build, release signing, artifact storage/download
 - [ ] Phase 5: Bluetooth Printer integration
 - [ ] Phase 6: Developer Panel & Hardening
 
@@ -74,5 +76,5 @@ Keputusan produk:
 - Premium berlaku 30 hari sejak aktivasi.
 - Free quota berlaku 1 build per akun Google.
 
-Validasi Day 3: PHPUnit 31 tests, 100 assertions — PASS. Frontend npm test (snapshot, bcrypt, POS domain, validator, syntax) — PASS. npm audit — 0 vulnerabilities. POS domain contract now covers report/session/refund invariants; browser UI integration, foto offline, browser automation, SQLite/Capacitor, and real APK artifact remain open.
+Validasi terbaru: PHPUnit 31 tests, 100 assertions — PASS. Frontend npm test — PASS. Blade view cache — PASS. Capacitor sync dan Gradle debug build — PASS; APK debug ter-install di LDPlayer/HP. Dashboard/onboarding/katalog/build UI memakai route Laravel dan data backend. Open: browser E2E, SQLite native, native media, worker APK server, release signing, artifact storage/download, Bluetooth printer.
 

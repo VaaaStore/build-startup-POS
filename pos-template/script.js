@@ -42,7 +42,7 @@ const qrisDyn=(x,amt)=>{const t=tlv(x.trim()).filter(a=>a[0]!=="63"&&a[0]!=="54"
  const b=t.map(a=>a[0]+String(a[1].length).padStart(2,"0")+a[1]).join("")+"6304";return b+crc16(b)};
 const qrisImg=(x,amt)=>{try{const q=qrcode(0,"M");q.addData(qrisDyn(x,amt));q.make();return`<div class="qr" style="width:min(100%,280px);padding:6px">${q.createSvgTag({cellSize:4,margin:2,scalable:true}).replace("<svg",'<svg style="width:100%;height:auto;display:block"')}</div>`}catch{return null}};
 const readQR=f=>new Promise(r=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{URL.revokeObjectURL(u);try{for(const k of[1,.6,.4]){const w=Math.round(Math.min(i.width,1600)*k),h=Math.round(i.height*w/i.width),c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.drawImage(i,0,0,w,h);const q=jsQR(g.getImageData(0,0,w,h).data,w,h);if(q&&q.data)return r(q.data)}}catch{}r(null)};i.onerror=()=>r(null);i.src=u});
-/* ---------- backup & restore ---------- */
+/* ---------- struk ---------- */
 async function exportZip(){const en=new TextEncoder(),files=[],pr=S.prods.map(p=>{const q={...p};if(p.img){q.img=`media/produk/prod_${p.id}.jpg`;files.push({n:q.img,d:d2b(p.img)})}return q});
  S.cfg.lastBackup=Date.now();const c={...S.cfg};if(c.qris){files.push({n:"media/qris_merchant.jpg",d:d2b(c.qris)});c.qris="media/qris_merchant.jpg"}
  files.unshift({n:"manifest.json",d:en.encode(JSON.stringify({app:"pos-umkm",versi:1,dibuat:new Date().toISOString(),toko:S.cfg.name}))},{n:"database.json",d:en.encode(JSON.stringify({config:c,products:pr,transactions:S.txs}))});
@@ -56,6 +56,7 @@ async function importZip(file){try{const z=await unzip(file),de=new TextDecoder(
  await dbx("tx","readwrite",o=>o.clear());for(const t of S.txs)await txPut(t);await saveCfg();await saveProds();paint();tst("Data berhasil dipulihkan.")}
  catch(x){tst("Gagal: "+x.message)}}
 /* ---------- tampilan ---------- */
+const copyReceipt=async t=>{const text=[S.cfg.name,S.cfg.addr,S.cfg.tel,"",`No ${t.no}`,fd(t.t),...t.items.map(i=>`${i.n} x${i.q} ${rp(i.p*i.q)}`),"",`Total ${rp(t.total)}`,`${t.m}: ${t.m==="Tunai"?rp(t.cash):""}`,t.m==="Tunai"?`Kembali: ${rp(t.cash-t.total)}`:"",S.cfg.foot].filter(Boolean).join("\n");try{await navigator.clipboard.writeText(text);tst("Struk disalin ke clipboard.")}catch{tst("Clipboard tidak tersedia.")}};
 const IC={kasir:"M4 4h16v12H4zM8 20h8",produk:"M5 2h10l5 5v15H5zM9 12h7m-7 4h7",ringkas:"M5 20v-7h3v7m3 0V8h3v12m3 0V4h3v16",atur:"M4 8h10m4 0h2M4 16h2m4 0h10"};
 const LBL={kasir:"Kasir",produk:"Produk",ringkas:"Ringkasan",atur:"Pengaturan"};
 const can=p=>S.role==="O"||hasPermission(S.cashier,p),nav=()=>S.role==="O"?`<nav>${Object.keys(IC).map(k=>`<button data-a="go" data-i="${k}" ${S.view===k?'aria-current="page"':""}><svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>${LBL[k]}</button>`).join("")}</nav>`:"";
@@ -64,25 +65,24 @@ const act=()=>S.prods.filter(p=>p.on!==false);
 const cartRows=()=>Object.entries(S.cart).map(([id,q])=>({p:S.prods.find(p=>p.id===id),q})).filter(r=>r.p);
 const tot=()=>cartRows().reduce((s,r)=>s+r.p.price*r.q,0);
 const SC={
- login:()=>`<div class="view login"><h1>${e(S.cfg.name)}</h1><p>Siapa yang jaga kasir hari ini?</p><label class="b g w" style="text-align:center">Muat konfigurasi toko<input id="snapshot-file" type="file" accept="application/json,.json" hidden></label>
+ login:()=>`<div class="view login"><h1>${e(S.cfg.name)}</h1><p>Siapa yang jaga kasir hari ini?</p>
   <div class="seg"><button data-a="lr" data-i="O" aria-pressed="${S.lr==="O"}">Pemilik</button><button data-a="lr" data-i="K" aria-pressed="${S.lr==="K"}">Kasir</button></div>
   ${S.lr==="K"?`<input id="cashier-user" class="in" placeholder="Username kasir" autocomplete="username"><input id="cashier-pass" class="in" type="password" placeholder="Password kasir" autocomplete="current-password"><button class="b l w" data-a="cashierLogin">Masuk sebagai kasir</button>`:`<div class="dots" id="dots" aria-label="PIN">${dots()}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(k=>k===""?"<span></span>":`<button data-a="k" data-i="${k}" aria-label="${k==="⌫"?"Hapus":k}">${k}</button>`).join("")}</div>`}
-  ${S.cfg.defPin&&S.lr==="O"?`<p class="hint">PIN awal: Pemilik 1234. Ganti di Pengaturan.</p>`:""}</div>`,
+  </div>`,
 kasir:()=>`<div class="view">${hdr()}<main class="body"><input id="q" class="in" placeholder="Cari produk" aria-label="Cari produk" value="${e(S.q)}"><div id="grid" class="grid"></div></main><div id="bar"></div>${nav()}</div>`,
-produk:()=>`<div class="view">${hdr()}<main class="body"><button class="b w" data-a="pform">Tambah produk</button>
+ produk:()=>`<div class="view">${hdr()}<main class="body">
  ${act().length?"":`<p>Belum ada produk. <button class="b g sm" data-a="seed">Isi contoh produk</button></p>`}
- ${act().map(p=>`<div class="row"><span class="th" style="background:${tint(p.name)}">${p.img?`<img src="${p.img}" alt="">`:e(p.name[0])}</span><div>${e(p.name)}<small>${rp(p.price)}${p.cat?", "+e(p.cat):""}</small></div><button class="b g sm" data-a="pform" data-i="${p.id}">Ubah</button><button class="b g sm" data-a="del" data-i="${p.id}">Hapus</button></div>`).join("")}</main>${nav()}</div>`,
- ringkas:()=>{if(!can("report.view"))return `<div class="view">${hdr()}<main class="body"><p>Akses laporan ditolak.</p></main></div>`;const t0=new Date().setHours(0,0,0,0),td=S.txs.filter(t=>t.t>=t0),m={};S.txs.forEach(t=>t.items.forEach(i=>m[i.n]=(m[i.n]||0)+i.q));
- const top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top[0]?top[0][1]:1,old=!S.cfg.lastBackup||Date.now()-S.cfg.lastBackup>12096e5;
- return`<div class="view">${hdr()}<main class="body">${old?`<div class="note">${S.cfg.lastBackup?"Backup terakhir lebih dari 14 hari lalu.":"Data belum pernah di-backup."} Buka Pengaturan, lalu Export.</div>`:""}
- <div class="hero">Omzet hari ini<strong>${rp(td.reduce((s,t)=>s+t.total,0))}</strong>${td.length} transaksi berhasil</div>
+  ${act().map(p=>`<div class="row"><span class="th" style="background:${tint(p.name)}">${p.img?`<img src="${p.img}" alt="">`:e(p.name[0])}</span><div>${e(p.name)}<small>${rp(p.price)}${p.cat?", "+e(p.cat):""}</small></div><button class="b g sm" data-a="pform" data-i="${p.id}">Ubah</button></div>`).join("")}</main>${nav()}</div>`,
+ ringkas:()=>{const t0=new Date().setHours(0,0,0,0),td=S.txs.filter(t=>t.t>=t0),now=Date.now(),w=now-7*864e5,mn=now-30*864e5,day=td.reduce((s,t)=>s+t.total,0),week=S.txs.filter(t=>t.t>=w).reduce((s,t)=>s+t.total,0),month=S.txs.filter(t=>t.t>=mn).reduce((s,t)=>s+t.total,0),m={};S.txs.forEach(t=>t.items.forEach(i=>m[i.n]=(m[i.n]||0)+i.q));
+  const top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top[0]?top[0][1]:1;
+  return`<div class="view">${hdr()}<main class="body"><div class="hero">Uang modal<strong>${rp(S.cfg.openingCash||0)}</strong>Omzet hari ini: ${rp((S.cfg.openingCash||0)+day)}</div>
+  ${S.role==="O"?`<div class="hero">Pendapatan 7 hari<strong>${rp(week)}</strong>Pendapatan 30 hari: ${rp(month)}</div><button class="b w" data-a="cashform">Edit uang modal</button>`:""}
  <h2>Produk terlaris</h2>${top.length?top.map(([k,v])=>`<div class="row"><div>${e(k)}<small>${v} terjual</small><div class="bar" style="width:${v/mx*100}%"></div></div></div>`).join(""):"<p>Belum ada penjualan.</p>"}
- <h2>Riwayat struk</h2>${S.txs.slice().reverse().slice(0,30).map(t=>`<button class="row b g" style="width:100%;text-align:left;border-radius:0;border-width:0 0 1px" data-a="rc" data-i="${t.id}"><div>${t.no}<small>${fd(t.t)}, ${t.m}</small></div><b>${rp(t.total)}</b></button>`).join("")||"<p>Belum ada struk.</p>"}</main>${nav()}</div>`},
+  <h2>Riwayat struk</h2>${S.txs.slice().reverse().slice(0,30).map(t=>`<button class="row b g" style="width:100%;text-align:left;border-radius:0;border-width:0 0 1px" data-a="rc" data-i="${t.id}"><div>${t.no}<small>${fd(t.t)}, ${t.m}</small></div><b>${rp(t.total)}</b></button>`).join("")||"<p>Belum ada transaksi.</p>"}${S.role==="O"?`<button class="b g w" data-a="clearTx">Hapus riwayat transaksi</button>`:""}</main>${nav()}</div>`},
 atur:()=>{const c=S.cfg,qd=qrisOk(c.qrisStr);return`<div class="view">${hdr()}<main class="body"><h2>Identitas toko</h2><div class="sec">
  <label for="s-n">Nama toko</label><input id="s-n" class="in" value="${e(c.name)}"><label for="s-a">Alamat singkat</label><input id="s-a" class="in" value="${e(c.addr)}"><label for="s-t">Telepon</label><input id="s-t" class="in" value="${e(c.tel)}" inputmode="tel"><label for="s-f">Catatan kaki struk</label><input id="s-f" class="in" value="${e(c.foot)}"><button class="b w" data-a="saveid">Simpan identitas</button></div>
  <h2>QRIS merchant</h2><div class="sec">${qd?`<p><b>QRIS dinamis aktif</b><br>${e(qd.name)}</p>`:`<p>${c.qris?"Tersimpan sebagai gambar (statis). Tempel teks QRIS agar nominal terisi otomatis.":"Belum ada QRIS."}</p>`}${c.qris?`<img class="qr" src="${c.qris}" alt="QRIS toko">`:""}<label for="s-q">Unggah gambar QRIS (dibaca otomatis)</label><input id="s-q" type="file" accept="image/*" class="in"><label for="s-qs">Atau tempel teks QRIS (diawali 000201)</label><textarea id="s-qs" class="in" rows="3" placeholder="000201010211..."></textarea><button class="b w" data-a="qsave">Simpan teks QRIS</button>${qd?`<button class="b g w" style="margin-top:8px" data-a="qdel">Hapus QRIS</button>`:""}</div>
- <h2>Ganti PIN</h2><div class="sec"><label for="s-po">PIN Pemilik baru (4 angka)</label><input id="s-po" class="in" type="password" inputmode="numeric" maxlength="4"><label for="s-pk">PIN Kasir baru (4 angka)</label><input id="s-pk" class="in" type="password" inputmode="numeric" maxlength="4"><button class="b w" data-a="savepin">Simpan PIN</button></div>
- <h2>Backup dan pulihkan</h2><div class="sec"><p>${c.lastBackup?"Backup terakhir: "+fd(c.lastBackup):"Belum pernah backup."}</p><button class="b l w" data-a="exp">Export backup (.zip)</button><p>Di perangkat baru, pilih berkas .zip untuk menimpa seluruh data.</p><input id="s-z" type="file" accept=".zip,application/zip" class="in"></div></main>${nav()}</div>`}
+  <h2>Kelola kasir</h2><div class="sec">${(c.cashiers||[]).map(x=>`<label>${e(x.username)}</label><input class="in" data-user="${e(x.username)}" placeholder="Password baru" type="password"><button class="b w" data-a="saveCashier" data-i="${e(x.username)}">Simpan password</button>`).join("")||"<p>Tidak ada kasir.</p>"}</div></main>${nav()}</div>`}
 };
 function dots(){return[0,1,2,3].map(i=>`<i class="${i<S.pin.length?"on":""}"></i>`).join("")}
 function grid(){const q=S.q.toLowerCase(),l=act().filter(p=>(p.name+" "+(p.cat||"")).toLowerCase().includes(q));
@@ -108,7 +108,7 @@ function cartSheet(){const rows=cartRows(),T=tot(),qr=S.cfg.qris,qd=S.cfg.qrisSt
  <button id="fin" class="b l w" data-a="fin" ${S.pm==="Tunai"?"disabled":""}>Selesaikan transaksi</button>`)}
 function cashChk(){const v=+($("#cash").value.replace(/\D/g,"")||0),T=tot();$("#cash").value=v?n(v):"";$("#chg").textContent=v>=T?"Kembalian: "+rp(v-T):"Kurang "+rp(T-v);$("#fin").disabled=v<T}
 const rc=t=>`<div id="rc" class="rc"><b>${e(S.cfg.name)}</b><br>${e(S.cfg.addr)}<br>${e(S.cfg.tel)}<hr>No ${t.no}<br>${fd(t.t)}<br>Oleh ${t.by}<hr>${t.items.map(i=>`<div class="rw"><span>${e(i.n)} x${i.q}</span><span>${n(i.p*i.q)}</span></div>`).join("")}<hr><div class="rw"><b>Total</b><b>${rp(t.total)}</b></div><div class="rw"><span>${t.m}</span><span>${t.m==="Tunai"?rp(t.cash):""}</span></div>${t.m==="Tunai"?`<div class="rw"><span>Kembali</span><span>${rp(t.cash-t.total)}</span></div>`:""}<hr><div style="text-align:center">${e(S.cfg.foot)}</div></div>`;
-const rcSheet=t=>modal(`${rc(t)}<div style="display:flex;gap:8px;margin-top:14px"><button class="b g" style="flex:1" data-a="x">Tutup</button><button class="b" style="flex:1" data-a="print">Cetak atau simpan PDF</button></div>`);
+const rcSheet=t=>modal(`${rc(t)}<div style="display:flex;gap:8px;margin-top:14px"><button class="b g" style="flex:1" data-a="x">Tutup</button><button class="b" style="flex:1" data-a="copyReceipt" data-i="${t.id}">Salin struk</button></div>`);
 function pform(id){const p=S.prods.find(x=>x.id===id)||{};S.pimg=p.img||null;S.eid=id||null;
  modal(`<h2>${id?"Ubah produk":"Produk baru"}</h2><label for="f-n">Nama</label><input id="f-n" class="in" value="${e(p.name||"")}"><label for="f-p">Harga jual (Rp)</label><input id="f-p" class="in" inputmode="numeric" value="${p.price||""}"><label for="f-c">Kategori</label><input id="f-c" class="in" value="${e(p.cat||"")}"><label for="f-i">Foto produk</label><input id="f-i" type="file" accept="image/*" class="in"><img id="pv" class="qr" style="max-height:120px;${p.img?"":"display:none"}" ${p.img?`src="${p.img}"`:""} alt="Pratinjau foto"><button class="b w" data-a="psave">Simpan</button>`)}
 async function login(){if(Date.now()<S.lockedUntil)return tst("Login dikunci sementara.");const h=await hash(S.pin),ok=h===S.cfg.pinO;
@@ -130,14 +130,18 @@ const A={
   fin:async()=>{if(!can("transaction.create"))return tst("Akses transaksi ditolak.");const rows=cartRows();if(rows.some(r=>r.q>Number(r.p.stock??Infinity)))return tst("Stok tidak mencukupi.");const T=tot(),cash=S.pm==="Tunai"?+($("#cash").value.replace(/\D/g,"")):T,d=new Date(),t0=d.setHours(0,0,0,0),k=S.txs.filter(x=>x.t>=t0).length+1,ymd=new Date().toISOString().slice(2,10).replace(/-/g,"");
   const t={id:Date.now(),no:`S${ymd}-${String(k).padStart(3,"0")}`,t:Date.now(),status:"completed",session_id:S.cfg.cashSession?.id||null,items:rows.map(r=>({n:r.p.name,p:r.p.price,c:r.p.cost_price??0,q:r.q})),total:T,m:S.pm,cash,by:S.role==="O"?"Pemilik":"Kasir"};
   const previous=rows.map(r=>({p:r.p,stock:r.p.stock}));rows.forEach(r=>{if(Number.isFinite(Number(r.p.stock)))r.p.stock-=r.q});S.txs.push(t);try{await txPut(t);await saveProds()}catch(error){S.txs.pop();previous.forEach(x=>{x.p.stock=x.stock});return tst("Transaksi gagal disimpan.")}S.cart={};grid();bar();rcSheet(t)},
- rc:i=>rcSheet(S.txs.find(t=>String(t.id)===i)),
+  rc:i=>rcSheet(S.txs.find(t=>String(t.id)===i)),copyReceipt:i=>copyReceipt(S.txs.find(t=>String(t.id)===i)),
   pform:i=>{if(!can("catalog.manage"))return tst("Akses katalog ditolak.");pform(i)},
   psave:async()=>{if(!can("catalog.manage"))return tst("Akses katalog ditolak.");const name=$("#f-n").value.trim(),price=+$("#f-p").value.replace(/\D/g,"");if(!name||!price)return tst("Isi nama dan harga produk.");
   const o={name,price,cat:$("#f-c").value.trim(),img:S.pimg,on:true};if(S.eid)Object.assign(S.prods.find(p=>p.id===S.eid),o);else S.prods.push({id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),...o});
   await saveProds();close();paint()},
   del:async i=>{if(!can("catalog.manage"))return tst("Akses katalog ditolak.");const p=S.prods.find(x=>x.id===i);if(!confirm(`Hapus “${p.name}” dari katalog? Riwayat struk tidak berubah.`))return;p.on=false;delete S.cart[i];await saveProds();paint()},
  seed:async()=>{[["Kopi Susu",12000,"Minuman"],["Teh Manis",5000,"Minuman"],["Es Jeruk",7000,"Minuman"],["Air Mineral",4000,"Minuman"],["Nasi Goreng",18000,"Makanan"],["Mie Instan Telur",10000,"Makanan"],["Roti Bakar",9000,"Makanan"],["Gorengan",2000,"Camilan"]].forEach(([name,price,cat],j)=>S.prods.push({id:"s"+j,name,price,cat,img:null,on:true}));await saveProds();paint()},
- saveid:async()=>{Object.assign(S.cfg,{name:$("#s-n").value.trim()||"Toko Saya",addr:$("#s-a").value.trim(),tel:$("#s-t").value.trim(),foot:$("#s-f").value.trim()});await saveCfg();paint();tst("Identitas toko tersimpan.")},
+  saveid:async()=>{Object.assign(S.cfg,{name:$("#s-n").value.trim()||"Toko Saya",addr:$("#s-a").value.trim(),tel:$("#s-t").value.trim(),foot:$("#s-f").value.trim()});await saveCfg();paint();tst("Identitas toko tersimpan.")},
+  cashform:()=>modal(`<h2>Uang modal</h2><input id="opening-cash" class="in" inputmode="numeric" value="${S.cfg.openingCash||0}"><button class="b w" data-a="saveCash">Simpan</button>`),
+  saveCash:async()=>{const v=Number($("#opening-cash").value.replace(/\D/g,""));S.cfg.openingCash=v;await saveCfg();close();paint();tst("Uang modal tersimpan.")},
+  clearTx:async()=>{if(!confirm("Hapus semua riwayat transaksi?"))return;S.txs=[];await dbx("tx","readwrite",o=>o.clear());paint();tst("Riwayat transaksi dihapus.")},
+  saveCashier:async user=>{const input=document.querySelector(`[data-user="${CSS.escape(user)}"]`),pass=input?.value||"";if(!/^.{4,}$/.test(pass))return tst("Password minimal 4 karakter.");const c=(S.cfg.cashiers||[]).find(x=>x.username===user);if(!c)return;if(typeof bcrypt==="undefined")return tst("Verifier password tidak tersedia.");c.password_hash=await bcrypt.hash(pass,10);await saveCfg();paint();tst("Password kasir tersimpan.")},
  savepin:async()=>{const o=$("#s-po").value,k=$("#s-pk").value;if(!/^\d{4}$/.test(o)&&!/^\d{4}$/.test(k))return tst("Isi PIN 4 angka.");
   if(/^\d{4}$/.test(o))S.cfg.pinO=await hash(o);if(/^\d{4}$/.test(k))S.cfg.pinK=await hash(k);S.cfg.defPin=false;await saveCfg();paint();tst("PIN diperbarui.")},
  exp:exportZip,
@@ -158,5 +162,6 @@ async function importSnapshot(file){try{const raw=JSON.parse(await file.text()),
 /* ---------- mulai ---------- */
 (async()=>{let warn=false;try{await open()}catch{warn=true}
  try{S.cfg=await kvGet("cfg");S.prods=(await kvGet("prods"))||[];S.txs=(await dbx("tx","readonly",o=>o.getAll()))||[]}catch{warn=true}
- if(!S.cfg){S.cfg={name:"Toko Saya",addr:"",tel:"",foot:"Terima kasih telah berbelanja",pinO:await hash("1234"),pinK:await hash("0000"),qris:null,lastBackup:null,defPin:true};await saveCfg()}
+  if(!S.cfg){S.cfg={name:"Toko Saya",addr:"",tel:"",foot:"Terima kasih telah berbelanja",pinO:await hash("1234"),pinK:await hash("0000"),qris:null,openingCash:0};await saveCfg()}
+  S.cfg.openingCash??=0;
  go("login");if(warn)tst("Penyimpanan lokal tidak tersedia. Data hilang saat halaman ditutup.")})();

@@ -38,13 +38,30 @@ Route::get('/auth/google/callback', function (GoogleAuthController $controller) 
 Route::middleware(['auth'])->group(function () {
     Route::middleware('developer')->prefix('developer')->name('developer.')->group(function () {
         Route::get('/', [DeveloperController::class, 'index'])->name('index');
+        Route::post('/premium-by-email', [DeveloperController::class, 'activateByEmail'])->name('premium.email');
         Route::put('/users/{user}/premium', [DeveloperController::class, 'updatePremium'])->name('premium.update');
     });
     Route::get('/dashboard', function () {
         $user = Auth::user();
+        $isDeveloper = $user->effectiveRole() === 'DEVELOPER';
+        $developerUsers = $isDeveloper
+            ? \App\Models\User::query()->with('entitlement')->withCount('buildJobs')->orderBy('email')->paginate(25, ['*'], 'developer_page')->withQueryString()
+            : null;
         $store = $user->stores()->first();
+        if (!$store && !$isDeveloper) return view('onboarding', compact('user'));
         $entitlement = $user->entitlement;
-        return view('dashboard', compact('user', 'store', 'entitlement'));
+        $stats = [
+            'products' => $store?->products()->count() ?? 0,
+            'categories' => $store?->categories()->count() ?? 0,
+            'products_with_photos' => $store?->products()->whereNotNull('image_path')->count() ?? 0,
+            'products_with_stock' => $store?->products()->where('stock', '>', 0)->count() ?? 0,
+            'cashiers' => $store?->cashierAccounts()->count() ?? 0,
+            'qris_configured' => (bool) ($store?->qris_string || $store?->qris_image_path),
+            'identity_complete' => (bool) ($store && $store->name && $store->address && $store->phone && $store->receipt_footer),
+            'builds' => $store?->buildJobs()->count() ?? 0,
+            'latest_build' => $store?->buildJobs()->latest()->first(),
+        ];
+        return view('dashboard', compact('user', 'store', 'entitlement', 'stats', 'developerUsers', 'isDeveloper'));
     })->name('dashboard');
 
     Route::post('/stores', function (\Illuminate\Http\Request $request) {

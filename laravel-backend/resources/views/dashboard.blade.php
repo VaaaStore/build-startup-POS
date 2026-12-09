@@ -1,104 +1,88 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard - UsahaKita POSvaaa</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-    <style>
-        body { font-family: 'DM Sans', sans-serif; background: #f4f6f8; margin: 0; color: #111; }
-        header { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
-        h1 { font-size: 20px; margin: 0; color: #1943eb; }
-        .container { max-width: 900px; margin: 32px auto; padding: 0 16px; }
-        .card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); margin-bottom: 24px; }
-        .btn { background: #1943eb; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; }
-        .btn:hover { background: #1233bd; }
-        .btn-outline { background: #fff; color: #333; border: 1px solid #d1d5db; }
-        .btn-outline:hover { background: #f9fafb; }
-        .flex { display: flex; gap: 16px; align-items: center; }
-        .badge { background: #e0e7ff; color: #3730a3; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
-        label { display: block; font-size: 13px; font-weight: 500; margin: 12px 0 5px; }
-        input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 7px; }
-        .alert { padding: 12px; border-radius: 8px; background: #dcfce7; color: #166534; margin-bottom: 16px; }
-        .error { color: #b91c1c; font-size: 13px; }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="{{ asset('usahakita-mark.svg') }}">
+<title>UsahaKita — Dashboard Pemilik</title>
+<style>
+:root{--blue:#2449e8;--blue2:#1837c5;--ink:#17243a;--muted:#758197;--line:#e6eaf1;--bg:#f5f7fb;--white:#fff;--mint:#e9f7f0;--green:#20845b;--amber:#fff4df;--orange:#c77b21;--shadow:0 12px 35px rgba(25,42,75,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{background:#fff;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:850;letter-spacing:-.7px;padding:0 10px 34px}.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--blue);color:white;display:grid;place-items:center;font-weight:900;font-size:18px}.workspace{padding:0 10px 24px}.workspace small,.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.35px;color:#a0a9b8;font-weight:800}.workspace b{display:block;margin-top:5px;font-size:13px}.nav-label{padding:23px 12px 9px}.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#657187;font-size:13px;font-weight:650;margin:3px 0}.nav a.active{background:#edf1ff;color:var(--blue)}.nav a:hover{background:#f3f5fa}.nav-icon{width:20px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:18px 10px 0;color:#8490a2;font-size:11px}.side-bottom strong{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}.main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.profile{display:flex;align-items:center;gap:12px}.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#e9edff;color:var(--blue);font-weight:850}.profile-name{font-size:12px;font-weight:750}.profile-role{font-size:10px;color:var(--muted)}.logout{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 13px;font-size:12px;color:#5f6b7f}.content{max-width:1440px;padding:34px 42px 55px;margin:auto}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}.welcome .overline{font-size:11px;font-weight:800;letter-spacing:1.3px;color:var(--blue);text-transform:uppercase}.welcome h1{font-size:30px;letter-spacing:-1.1px;line-height:1.15;margin:7px 0}.welcome p{color:var(--muted);margin:0;font-size:13px}.date-chip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12px;color:#68758a;white-space:nowrap}.hero{background:#172c59;color:#fff;border-radius:18px;padding:29px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;overflow:hidden;position:relative;margin-bottom:22px}.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:90px;top:-210px;box-shadow:0 0 0 36px rgba(255,255,255,.035),0 0 0 72px rgba(255,255,255,.025)}.hero-copy{max-width:600px;position:relative;z-index:1}.hero-tag{display:inline-flex;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.15);padding:5px 9px;border-radius:6px;font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#d8e2ff}.hero h2{font-size:25px;letter-spacing:-.8px;margin:13px 0 7px}.hero p{color:#c3d0ec;font-size:13px;margin:0;max-width:520px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;padding:11px 15px;font-size:12px;font-weight:750;transition:.18s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--blue);color:white}.btn-primary:hover{background:var(--blue2)}.btn-light{background:white;color:#18315f}.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.23)}.btn-disabled{background:#edf0f5;color:#929bad;cursor:not-allowed}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 19px;box-shadow:var(--shadow)}.stat-head{display:flex;align-items:center;justify-content:space-between;color:#7c8799;font-size:11px}.stat-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#eff2ff;color:var(--blue);font-size:15px}.stat strong{display:block;font-size:24px;letter-spacing:-.8px;margin:10px 0 2px}.stat small{font-size:10px;color:#9aa4b3}.stat small em{font-style:normal;color:var(--green);font-weight:750}.grid-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr);gap:17px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:21px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.panel-head h3{font-size:14px;margin:0;letter-spacing:-.2px}.panel-head p{font-size:10px;color:var(--muted);margin:3px 0 0}.select{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 9px;color:#667287;font-size:10px}.chart-legend{display:flex;gap:14px;color:#8490a2;font-size:10px}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:5px}.bars{height:190px;display:flex;align-items:flex-end;justify-content:space-around;gap:13px;padding:12px 7px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 46px,#f0f2f6 47px,#f0f2f6 48px)}.bar-group{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:4px;position:relative}.bar{width:min(18px,40%);border-radius:5px 5px 0 0;background:#cbd5ff;min-height:5px}.bar.main{background:var(--blue)}.days{display:flex;justify-content:space-around;color:#9aa4b3;font-size:10px;padding:9px 0 0}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick a{border:1px solid var(--line);border-radius:11px;padding:14px 12px;display:flex;align-items:center;gap:10px;transition:.18s}.quick a:hover{border-color:#b9c7ff;background:#f8f9ff;transform:translateY(-2px)}.quick-icon{width:35px;height:35px;border-radius:10px;background:#edf1ff;color:var(--blue);display:grid;place-items:center;font-size:16px;flex:0 0 auto}.quick b{display:block;font-size:11px}.quick small{display:block;color:#8994a5;font-size:9px;margin-top:2px}.quick .coming{opacity:.58;cursor:not-allowed}.activity{margin-top:17px}.activity-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid #f0f2f6}.activity-mark{width:29px;height:29px;border-radius:9px;background:#edf8f2;color:#279366;display:grid;place-items:center;font-size:12px}.activity-row b{display:block;font-size:11px}.activity-row small{display:block;color:#97a1af;font-size:9px}.activity-row time{margin-left:auto;color:#9aa4b3;font-size:9px;white-space:nowrap}.tip{margin-top:17px;border-radius:12px;padding:15px 16px;background:#f0f4ff;display:flex;gap:12px;color:#344b8b}.tip b{display:block;font-size:11px}.tip p{font-size:10px;margin:3px 0 0;color:#697aa9}.footer{padding:25px 42px;color:#9aa4b3;font-size:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+@media(max-width:1100px){.shell{grid-template-columns:215px 1fr}.content{padding:28px 25px}.topbar{padding:0 25px}.stats{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.footer{padding-inline:25px}}
+@media(max-width:700px){.shell{grid-template-columns:1fr}.sidebar{display:none}.topbar{height:64px;padding:0 16px}.content{padding:24px 16px 35px}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:25px}.date-chip{display:none}.hero{padding:23px}.hero h2{font-size:21px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:21px}.stat-head{font-size:10px}.panel{padding:16px}.quick{grid-template-columns:1fr 1fr}.footer{padding:20px 16px;gap:8px;flex-direction:column}.profile-name{display:none}}
+ .readiness-list{display:grid;gap:15px;margin-top:22px}.readiness-row{display:grid;grid-template-columns:minmax(145px,1fr) minmax(120px,2fr) 42px;align-items:center;gap:14px}.readiness-row b,.readiness-row small{display:block}.readiness-row b{font-size:12px}.readiness-row small{color:#8994a5;font-size:10px;margin-top:2px}.readiness-row>strong{text-align:right;color:var(--blue);font-size:11px}.readiness-track{height:8px;overflow:hidden;border-radius:99px;background:#edf0f5}.readiness-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--blue),#6e8aff)}
+</style>
 </head>
 <body>
-    <header>
-        <h1>UsahaKita POSvaaa</h1>
-        <div class="flex">
-            <span>Halo, <b>{{ $user->name }}</b></span>
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="btn btn-outline">Keluar</button>
-            </form>
+@php($store = $store ?? null)
+@php($productCount = $store?->products()->count() ?? 0)
+@php($categoryCount = $store?->categories()->count() ?? 0)
+@php($role = strtolower($user->effectiveRole()))
+@php($stats = $stats ?? ['products'=>0,'categories'=>0,'products_with_photos'=>0,'products_with_stock'=>0,'cashiers'=>0,'qris_configured'=>false,'identity_complete'=>false,'builds'=>0,'latest_build'=>null])
+@php($isDeveloper = $isDeveloper ?? false)
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="{{ route('dashboard') }}"><span class="brand-mark">U</span><span>UsahaKita</span></a>
+  <div class="workspace"><small>Ruang kerja</small><b>{{ $store?->name ?? 'Toko baru' }}</b></div>
+  <div class="nav-label">Menu utama</div>
+  <nav class="nav">
+    <a class="active" href="{{ route('dashboard') }}"><span class="nav-icon">▦</span>Dashboard</a>
+    <a href="{{ route('catalog.index') }}"><span class="nav-icon">▤</span>Katalog produk</a>
+    <a href="#laporan"><span class="nav-icon">▥</span>Ringkasan penjualan</a>
+  </nav>
+  <div class="nav-label">Pengembangan</div>
+  <nav class="nav">
+    <a href="{{ route('settings.index') }}"><span class="nav-icon">⬡</span>Siapkan akun kasir</a>
+    @if($isDeveloper)<a href="#developer-control"><span class="nav-icon">⚙</span>Developer Control</a>@endif
+  </nav>
+  <div class="side-bottom"><strong>Paket USER</strong>Akun pemilik toko<br>UsahaKita POS Builder</div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="crumb">Workspace <span style="color:#c3cad5">/</span> <b>Dashboard</b></div><div class="profile"><div class="avatar">{{ strtoupper(substr($user->name, 0, 1)) }}</div><div><div class="profile-name">{{ $user->name }}</div><div class="profile-role">Pemilik usaha · Paket {{ strtoupper($role) }}</div></div><form action="{{ route('logout') }}" method="POST">@csrf<button class="logout" type="submit">Keluar</button></form></div></header>
+  <div class="content">
+    <div class="welcome"><div><div class="overline">Ruang kendali tokomu</div><h1>Halo, {{ $user->name }}.</h1><p>Atur katalog, pantau aktivitas, dan siapkan aplikasi kasir untuk tokomu dari satu tempat.</p></div><div class="date-chip">◷ &nbsp; Dashboard pemilik</div></div>
+    <section class="hero">
+      <div class="hero-copy"><span class="hero-tag">Langkah berikutnya</span><h2>Mulai dari katalog yang rapi.</h2><p>Tambahkan kategori, isi produk, harga, stok, dan informasi lainnya. Data katalog ini akan menjadi dasar aplikasi kasirmu.</p></div>
+      <div class="hero-actions"><a class="btn btn-light" href="{{ route('catalog.index') }}">Buka / Edit katalog &nbsp; ↗</a><a class="btn btn-ghost" href="{{ route('settings.index') }}">Siapkan akun kasir &nbsp; ↗</a></div>
+    </section>
+    <section class="stats" aria-label="Ringkasan toko">
+      <article class="stat"><div class="stat-head">Total produk <span class="stat-icon">▤</span></div><strong>{{ $productCount }}</strong><small>Jumlah produk di katalog</small></article>
+      <article class="stat"><div class="stat-head">Kategori <span class="stat-icon">▦</span></div><strong>{{ $categoryCount }}</strong><small>Kelompok produk tokomu</small></article>
+      <article class="stat"><div class="stat-head">Kasir <span class="stat-icon">♙</span></div><strong>{{ $stats['cashiers'] }}</strong><small>Akun kasir terdaftar</small></article>
+      <article class="stat"><div class="stat-head">Build APK <span class="stat-icon">⬡</span></div><strong>{{ $stats['builds'] }}</strong><small>{{ $stats['latest_build']?->status ?? 'Belum pernah build' }}</small></article>
+    </section>
+    <div class="grid-main">
+      <section class="panel" id="laporan">
+        <div class="panel-head"><div><h3>Kesiapan data toko</h3><p>Statistik konfigurasi dari database backend</p></div><span class="select">Data nyata</span></div>
+        @php($checks = [['Produk dengan foto',$stats['products_with_photos'],$stats['products'],'foto'],['Produk dengan stok',$stats['products_with_stock'],$stats['products'],'stok'],['Akun kasir',$stats['cashiers'],$stats['cashiers'],'akun'],['Konfigurasi toko',$stats['identity_complete'] ? 1 : 0,1,'identitas'],['QRIS',$stats['qris_configured'] ? 1 : 0,1,'QRIS'],['APK pernah dibuat',$stats['builds'] > 0 ? 1 : 0,1,'build']])
+        <div class="readiness-list">@foreach($checks as [$label,$value,$total,$key]) @php($percent = $total > 0 ? min(100, round($value / $total * 100)) : 0)<div class="readiness-row"><div><b>{{ $label }}</b><small>{{ $value }}{{ $total > 1 ? ' / '.$total : ($value ? ' siap' : ' belum siap') }}</small></div><div class="readiness-track"><i style="width:{{ $percent }}%"></i></div><strong>{{ $percent }}%</strong></div>@endforeach</div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h3>Akses cepat</h3><p>Kelola kebutuhan utama toko</p></div></div>
+        <div class="quick">
+          <a href="{{ route('catalog.index') }}"><span class="quick-icon">▤</span><span><b>Buka katalog</b><small>Tambah & edit produk</small></span></a>
+          <a href="{{ route('catalog.index') }}"><span class="quick-icon">＋</span><span><b>Tambah produk</b><small>Isi detail produk</small></span></a>
+          <a href="{{ route('settings.index') }}"><span class="quick-icon">⬡</span><span><b>Siapkan akun kasir</b><small>Wajib sebelum build APK</small></span></a>
+          <a href="{{ route('settings.index') }}"><span class="quick-icon">⚙</span><span><b>Identitas toko</b><small>Pengaturan toko</small></span></a>
         </div>
-    </header>
-
-    <div class="container">
-        @if(session('success'))
-            <div class="alert">{{ session('success') }}</div>
-        @endif
-        @if($errors->any())
-            <div class="card error">{{ $errors->first() }}</div>
-        @endif
-        @if(!$store)
-            <div class="card">
-                <p><span class="badge">Paket: {{ $user->effectiveRole() }}</span></p>
-                <h2>Buat toko pertama</h2>
-                <p>Data ini menjadi identitas aplikasi kasir dan struk.</p>
-                <form action="{{ route('stores.store') }}" method="POST">
-                    @csrf
-                    <label for="name">Nama toko</label><input id="name" name="name" required maxlength="255">
-                    <label for="address">Alamat</label><input id="address" name="address" maxlength="1000">
-                    <label for="phone">Nomor telepon</label><input id="phone" name="phone" maxlength="50">
-                    <label for="receipt_footer">Catatan kaki struk</label><input id="receipt_footer" name="receipt_footer" maxlength="255" value="Terima kasih telah berbelanja">
-                    <br><br><button class="btn" type="submit">Simpan toko</button>
-                </form>
-            </div>
-        @else
-            <div class="card">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div>
-                        <span class="badge">Toko Aktif</span>
-                        <h2>{{ $store->name }}</h2>
-                        <p>{{ $store->address ?: 'Alamat belum diisi' }} | {{ $store->phone ?: 'Telp belum diisi' }}</p>
-                    </div>
-                    <details>
-                        <summary class="btn btn-outline">Ubah Toko</summary>
-                        <form action="{{ route('stores.update', $store) }}" method="POST" style="margin-top: 16px; min-width: 280px;">
-                            @csrf @method('PUT')
-                            <label for="edit-name">Nama toko</label><input id="edit-name" name="name" value="{{ $store->name }}" required maxlength="255">
-                            <label for="edit-address">Alamat</label><input id="edit-address" name="address" value="{{ $store->address }}" maxlength="1000">
-                            <label for="edit-phone">Nomor telepon</label><input id="edit-phone" name="phone" value="{{ $store->phone }}" maxlength="50">
-                            <label for="edit-footer">Catatan kaki struk</label><input id="edit-footer" name="receipt_footer" value="{{ $store->receipt_footer }}" maxlength="255">
-                            <br><br><button class="btn" type="submit">Simpan perubahan</button>
-                        </form>
-                    </details>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3>Owner Builder</h3>
-                <p>Kelola kategori, produk, harga, HPP, stok, barcode, dan foto.</p>
-                <a class="btn" href="{{ route('catalog.index') }}">Buka katalog</a>
-                <a class="btn" href="{{ route('builds.index') }}">Build APK</a>
-            </div>
-
-            <div class="card">
-                <h3>Kuota Build APK Anda</h3>
-                <p>Status: <b>{{ $user->effectiveRole() }}</b></p>
-                @if($user->effectiveRole() === 'DEVELOPER')
-                    <p>Developer: unlimited build</p>
-                @elseif(!$entitlement || $entitlement->status === 'free')
-                    <p>Sisa Kuota: <b>{{ 1 - $entitlement->lifetime_used }}</b> (1 kali build seumur hidup)</p>
-                @else
-                    <p>Sisa Kuota Bulan Ini: <b>{{ $entitlement->monthly_limit - $entitlement->monthly_used }}</b> dari {{ $entitlement->monthly_limit }} build</p>
-                @endif
-                <p style="font-size: 13px; color: #666; margin-top: 12px;">Ingin upgrade ke Premium? Hubungi Developer via WhatsApp: <b>088216183968</b></p>
-            </div>
-        @endif
+        <div class="activity">
+          <div class="panel-head" style="margin:22px 0 8px"><div><h3>Yang bisa kamu lakukan</h3></div></div>
+          <div class="activity-row"><span class="activity-mark">1</span><span><b>Buat kategori produk</b><small>Contoh: Minuman, Makanan, Kebutuhan harian</small></span></div>
+          <div class="activity-row"><span class="activity-mark">2</span><span><b>Masukkan detail produk</b><small>Nama, harga jual, HPP, stok, barcode, foto</small></span></div>
+          <div class="activity-row"><span class="activity-mark">3</span><span><b>Periksa katalog</b><small>Pastikan data sudah sesuai sebelum build APK</small></span></div>
+        </div>
+      </section>
     </div>
-</body>
-</html>
+  </div>
+  @if($isDeveloper)
+  <section class="panel developer-panel" id="developer-control">
+    <div class="panel-head"><div><h3>Developer Control</h3><p>Aktifkan atau turunkan akses premium tanpa meninggalkan dashboard.</p></div><span class="select">ADMIN</span></div>
+    @if(session('success'))<div class="tip">{{ session('success') }}</div>@endif
+    @if($errors->any())<div class="tip" style="color:#c83e4d">{{ $errors->first() }}</div>@endif
+    <form method="POST" action="{{ route('developer.premium.email') }}" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">@csrf<input class="in" style="flex:1;min-width:220px" name="email" type="email" placeholder="Email Google pembeli" value="{{ old('email') }}" required><button class="btn btn-light" type="submit">Cari & aktifkan premium</button></form>
+    <div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Email</th><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Role</th><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Build</th><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Premium sampai</th><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Sisa</th><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Aksi</th></tr></thead><tbody>@forelse($developerUsers ?? [] as $developerUser)<tr><td style="padding:9px;border-bottom:1px solid var(--line)">{{ $developerUser->email }}</td><td style="padding:9px;border-bottom:1px solid var(--line)">{{ $developerUser->effectiveRole() }}</td><td style="padding:9px;border-bottom:1px solid var(--line)">{{ $developerUser->build_jobs_count }}</td><td style="padding:9px;border-bottom:1px solid var(--line)">{{ $developerUser->entitlement?->expires_at?->format('d/m/Y') ?? '—' }}</td><td style="padding:9px;border-bottom:1px solid var(--line)">{{ $developerUser->entitlement ? max(0,$developerUser->entitlement->monthly_limit-$developerUser->entitlement->monthly_used) : '—' }}</td><td style="padding:9px;border-bottom:1px solid var(--line)">@if($developerUser->entitlement?->status === 'premium')<form method="POST" action="{{ route('developer.premium.update',$developerUser) }}" onsubmit="return confirm('Turunkan user menjadi USER?')">@csrf @method('PUT')<input type="hidden" name="action" value="deactivate"><button class="btn btn-ghost" type="submit">Turunkan</button></form>@else—@endif</td></tr>@empty<tr><td colspan="6" style="padding:12px;color:var(--muted)">Belum ada user terdaftar.</td></tr>@endforelse</tbody></table></div>
+  </section>
+  @endif
+  <footer class="footer"><span>© UsahaKita POS Builder</span><span>Dashboard pemilik · Pratinjau desain</span></footer>
+</main>
+</div>
+</body></html>

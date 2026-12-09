@@ -15,7 +15,10 @@ class OwnerCatalogController extends Controller
 {
     public function index(): View
     {
-        $store = $this->store();
+        $store = Auth::user()->stores()->first();
+        if (!$store) {
+            return view('catalog.index', ['store' => null, 'categories' => collect(), 'products' => collect()]);
+        }
         return view('catalog.index', [
             'store' => $store,
             'categories' => $store->categories()->orderBy('name')->get(),

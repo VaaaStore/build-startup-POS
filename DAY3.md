@@ -41,4 +41,30 @@ Capacitor/SQLite tidak ditambahkan secara palsu. Environment hanya memiliki Node
 
 ## Next
 
-Pasang JDK, Android SDK/Gradle, Capacitor CLI/plugin SQLite yang terversi; kemudian buat project Android, adapter storage tunggal, asset snapshot injection, artifact validation, dan E2E pada emulator/perangkat.
+Toolchain Android sekarang sudah tersedia dan APK debug sudah terbukti. Next: adapter SQLite native, asset snapshot injection worker, release artifact validation, dan E2E pada emulator/perangkat.
+
+## Catatan lanjutan — Owner Builder dan APK debug
+
+- Landing page memakai referensi desain `file-docx/usahakita-landing-page.html`; tombol Google tetap terhubung ke route OAuth Laravel.
+- Dashboard owner memakai referensi `file-docx/dashboard-page/dashboard1.html`.
+- Onboarding toko memakai referensi `file-docx/dashboard-page/first.html` dan aktif saat user belum memiliki store.
+- Katalog memakai referensi `file-docx/dashboard-page/dashboard-buka-katalog.html`; data kategori/produk dirender dari backend, form memakai CSRF dan route ownership Laravel.
+- Dashboard mengganti grafik transaksi placeholder menjadi statistik backend: produk, kategori, foto, stok, kasir, QRIS, kelengkapan identitas, dan riwayat build APK.
+- Halaman build menampilkan submit queue, riwayat, status, template version, dan snapshot hash. Worker Android produksi belum tersedia.
+- Favicon Laravel diganti dengan `public/usahakita-mark.svg`.
+
+## Status setelah validasi lanjutan
+
+| Phase | Status | Catatan |
+|---|---|---|
+| Phase 1 | DONE | Laravel foundation dan test backend stabil |
+| Phase 2 | PARTIAL/lanjut | Onboarding, dashboard, katalog, build UI dan backend wiring tersedia; OAuth live/E2E, settings visual penuh, upload UX lanjutan masih terbuka |
+| Phase 3 | PARTIAL | APK debug nyata berhasil build/install/test; SQLite native, native media, Android E2E, printer belum selesai |
+| Phase 4 | PARTIAL | Queue/entitlement/snapshot/status tersedia; worker APK server, signing release, artifact storage/download belum selesai |
+
+## Validasi lanjutan
+
+- `php artisan view:cache`: PASS.
+- PHPUnit: 31 passed, 100 assertions.
+- Frontend npm test: PASS pada validasi sebelumnya.
+- `git diff --check`: PASS.

@@ -11,6 +11,20 @@ use Illuminate\View\View;
 
 class DeveloperController extends Controller
 {
+    public function activateByEmail(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['email' => ['required', 'email', 'max:255']]);
+        $user = User::query()->whereRaw('LOWER(email) = ?', [strtolower(trim($data['email']))])->first();
+        if (!$user) return back()->withInput()->withErrors(['email' => 'User belum login atau email Google tidak ditemukan.']);
+        if ($user->effectiveRole() === 'DEVELOPER') return back()->withErrors(['email' => 'Akun developer tidak dapat diubah.']);
+        $entitlement = BuildEntitlement::firstOrCreate(['user_id' => $user->id], ['status' => 'free', 'monthly_limit' => 1, 'monthly_used' => 0, 'lifetime_used' => 0]);
+        $before = $entitlement->only(['status', 'starts_at', 'expires_at', 'monthly_limit', 'monthly_used']);
+        $start = now(); $end = $start->copy()->addDays(30);
+        $entitlement->update(['status' => 'premium', 'starts_at' => $start, 'expires_at' => $end, 'monthly_limit' => 20, 'monthly_used' => 0]);
+        AuditLog::create(['user_id' => auth()->id(), 'action' => 'entitlement.activate_by_email', 'details' => ['target_user_id' => $user->id, 'target_email' => $user->email, 'before' => $before, 'after' => $entitlement->fresh()->only(['status', 'starts_at', 'expires_at', 'monthly_limit', 'monthly_used'])], 'ip_address' => $request->ip()]);
+        return back()->with('success', "Premium aktif untuk {$user->email}: 20 build sampai {$end->format('d/m/Y')}.");
+    }
+
     public function index(Request $request): View
     {
         $query = User::query()->with('entitlement')->withCount('buildJobs')->orderBy('email');
