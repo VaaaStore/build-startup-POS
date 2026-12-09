@@ -28,7 +28,7 @@ class EntitlementServiceTest extends TestCase
         $service = app(EntitlementService::class);
 
         $job = $service->reserve($user, $store);
-        $this->assertSame('reserved', $job->status);
+        $this->assertSame('queued', $job->status);
         $this->assertDatabaseHas('build_entitlements', ['user_id' => $user->id, 'lifetime_used' => 1]);
         $this->expectException(RuntimeException::class);
         $service->reserve($user, $store);
@@ -49,7 +49,7 @@ class EntitlementServiceTest extends TestCase
         config(['services.developer_emails' => ['dev@example.com']]);
         [$user, $store] = $this->owner('dev@example.com');
         $service = app(EntitlementService::class);
-        for ($i = 0; $i < 3; $i++) $this->assertSame('reserved', $service->reserve($user, $store)->status);
+        for ($i = 0; $i < 3; $i++) $this->assertSame('queued', $service->reserve($user, $store)->status);
         $this->assertDatabaseMissing('build_entitlements', ['user_id' => $user->id]);
     }
 
@@ -84,7 +84,7 @@ class EntitlementServiceTest extends TestCase
         $service->markFailed($job, 'worker failed');
         $this->assertDatabaseHas('build_entitlements', ['user_id' => $user->id, 'lifetime_used' => 0]);
         $this->assertDatabaseHas('build_jobs', ['id' => $job->id, 'status' => 'failed']);
-        $this->assertSame('reserved', $service->reserve($user, $store)->status);
+        $this->assertSame('queued', $service->reserve($user, $store)->status);
     }
 
     public function test_second_reservation_is_rejected_after_first_reservation(): void

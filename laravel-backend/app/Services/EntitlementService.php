@@ -11,9 +11,9 @@ use RuntimeException;
 
 class EntitlementService
 {
-    public function reserve(User $user, Store $store, array $snapshot = [], string $templateVersion = '1.0.0'): BuildJob
+    public function reserve(User $user, Store $store, array $snapshot = [], string $templateVersion = '1.0.0', ?string $snapshotHash = null): BuildJob
     {
-        return DB::transaction(function () use ($user, $store, $snapshot, $templateVersion): BuildJob {
+        return DB::transaction(function () use ($user, $store, $snapshot, $templateVersion, $snapshotHash): BuildJob {
             if ($store->user_id !== $user->id) {
                 throw new RuntimeException('Toko bukan milik user.');
             }
@@ -37,8 +37,9 @@ class EntitlementService
 
             $job = $store->buildJobs()->create([
                 'user_id' => $user->id,
-                'status' => 'reserved',
+                'status' => 'queued',
                 'config_snapshot' => $snapshot,
+                'snapshot_hash' => $snapshotHash,
                 'template_version' => $templateVersion,
             ]);
 
@@ -50,14 +51,26 @@ class EntitlementService
         });
     }
 
-    public function markSucceeded(BuildJob $job): BuildJob
+    public function markProcessing(BuildJob $job): BuildJob
     {
         return DB::transaction(function () use ($job): BuildJob {
             $lockedJob = BuildJob::query()->lockForUpdate()->findOrFail($job->id);
-            if ($lockedJob->status !== 'reserved') {
+            if ($lockedJob->status !== 'queued') {
+                throw new RuntimeException('Build bukan antrean aktif.');
+            }
+            $lockedJob->update(['status' => 'processing']);
+            return $lockedJob->refresh();
+        });
+    }
+
+    public function markCompleted(BuildJob $job): BuildJob
+    {
+        return DB::transaction(function () use ($job): BuildJob {
+            $lockedJob = BuildJob::query()->lockForUpdate()->findOrFail($job->id);
+            if (!in_array($lockedJob->status, ['queued', 'processing'], true)) {
                 throw new RuntimeException('Build bukan reservasi aktif.');
             }
-            $lockedJob->update(['status' => 'succeeded']);
+            $lockedJob->update(['status' => 'completed']);
             return $lockedJob->refresh();
         });
     }
@@ -66,7 +79,7 @@ class EntitlementService
     {
         return DB::transaction(function () use ($job, $error): BuildJob {
             $lockedJob = BuildJob::query()->lockForUpdate()->findOrFail($job->id);
-            if ($lockedJob->status !== 'reserved') {
+            if (!in_array($lockedJob->status, ['queued', 'processing'], true)) {
                 throw new RuntimeException('Build bukan reservasi aktif.');
             }
 

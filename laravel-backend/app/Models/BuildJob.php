@@ -15,6 +15,7 @@ class BuildJob extends Model
         'store_id',
         'status',
         'config_snapshot',
+        'snapshot_hash',
         'artifact_path',
         'error_message',
         'template_version',

@@ -83,6 +83,7 @@
                 <h3>Owner Builder</h3>
                 <p>Kelola kategori, produk, harga, HPP, stok, barcode, dan foto.</p>
                 <a class="btn" href="{{ route('catalog.index') }}">Buka katalog</a>
+                <a class="btn" href="{{ route('builds.index') }}">Build APK</a>
             </div>
 
             <div class="card">

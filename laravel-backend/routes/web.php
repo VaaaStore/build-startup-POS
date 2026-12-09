@@ -10,6 +10,7 @@ use App\Http\Controllers\OwnerCatalogController;
 use App\Http\Controllers\OwnerSettingsController;
 use App\Services\UserRoleService;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\BuildController;
 use Illuminate\Support\Facades\RateLimiter;
 
 Route::get('/', function () {
@@ -71,6 +72,9 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/catalog', [OwnerCatalogController::class, 'index'])->name('catalog.index');
     Route::get('/settings', [OwnerSettingsController::class, 'edit'])->name('settings.index');
+    Route::get('/builds', [BuildController::class, 'index'])->name('builds.index');
+    Route::post('/builds', [BuildController::class, 'store'])->name('builds.store');
+    Route::get('/builds/{buildJob}', [BuildController::class, 'show'])->name('builds.show');
     Route::put('/settings/store', [OwnerSettingsController::class, 'updateStore'])->name('settings.store');
     Route::post('/cashiers', [OwnerSettingsController::class, 'storeCashier'])->name('cashiers.store');
     Route::put('/cashiers/{cashier}', [OwnerSettingsController::class, 'updateCashier'])->name('cashiers.update');

@@ -29,6 +29,7 @@
     - [x] Effective website role resolver: `DEVELOPER` dari `DEVELOPER_EMAILS`, `PREMIUM` dari entitlement aktif, fallback `USER`
     - [x] EntitlementService: reservasi atomic, periode starts/expires, release saat build gagal, riwayat pada `build_jobs`
     - [x] Google OAuth hardening dasar: verified email, valid subject/email, rate limit callback, session regeneration
+    - [x] Snapshot immutable saat build: JSON + SHA-256, ownership, entitlement reservation, riwayat/status build
     - [ ] Dashboard build control
 - [/] Phase 3: APK template & local POS
     - [x] Menyalin template POS lama ke `pos-template/`
