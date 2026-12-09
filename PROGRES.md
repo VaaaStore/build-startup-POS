@@ -47,7 +47,7 @@
     - [x] Test CRUD, foto, validasi, ownership, relasi, dan snapshot
     - [/] Phase 3 Tahap 3: importer snapshot v1 ke template, validasi runtime, katalog/identitas/QRIS/produk aktif, persistence IndexedDB
     - [x] Test loader snapshot valid, rusak, versi berbeda, kosong, dan permission dasar
-    - [/] Login kasir UI, lockout, dan capability checks dasar; verifikasi bcrypt/Argon2 masih membutuhkan endpoint backend authenticated
+    - [x] Login kasir offline bcrypt Laravel dengan `bcryptjs` lokal, lockout, logout, dan permission session dasar
     - [x] Checkout prototype: validasi stok, pengurangan stok IndexedDB, dan snapshot HPP pada transaction item
     - [ ] Migrasi penyimpanan transaksi ke SQLite native Android
     - [ ] Build APK installable dengan Capacitor
@@ -55,7 +55,7 @@
     - [ ] Checkout, stok, laporan kas, backup/restore native
     - [ ] Printer Bluetooth ESC/POS
 
-Catatan Phase 3: template tetap web offline berbasis IndexedDB. Backend snapshot kini membawa `is_active`. Verifikasi bcrypt/Argon2 memakai endpoint `/auth/cashier/verify`, tetapi endpoint tersebut belum tersedia; foto privat offline juga belum selesai karena snapshot belum membawa endpoint/otorisasi foto. Belum mengklaim APK installable atau SQLite native.
+Catatan Phase 3: template tetap web offline berbasis IndexedDB. Backend aktual memakai bcrypt; `bcryptjs` v3.0.3 BSD-3-Clause dibundel lokal tanpa CDN untuk verifikasi offline browser/WebView. Argon2 belum dibutuhkan karena bukan driver backend aktual. Foto privat offline, browser automation, dan SQLite/Capacitor belum selesai.
 - [ ] Phase 4: APK Build Engine & Entitlement Queue
 - [ ] Phase 5: Bluetooth Printer integration
 - [ ] Phase 6: Developer Panel & Hardening
@@ -71,5 +71,5 @@ Keputusan produk:
 - Premium berlaku 30 hari sejak aktivasi.
 - Free quota berlaku 1 build per akun Google.
 
-Validasi terakhir: XAMPP PHP 8.2 PHPUnit 31 tests, 100 assertions — PASS. Template snapshot loader, config validator, dan syntax checks — PASS. Checkout prototype memvalidasi stok, mengurangi stok IndexedDB, dan menyimpan HPP item. Foto offline, browser automation, serta verifikasi hash kasir offline masih terbuka.
+Validasi terakhir: XAMPP PHP 8.2 PHPUnit 31 tests, 100 assertions — PASS. Template loader/config/syntax/bcrypt verifier tests — PASS. Checkout prototype memvalidasi stok, mengurangi stok IndexedDB, dan menyimpan HPP item. Foto offline, browser automation, dan SQLite/Capacitor masih terbuka.
 

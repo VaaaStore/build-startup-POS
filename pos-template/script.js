@@ -116,8 +116,8 @@ async function login(){if(Date.now()<S.lockedUntil)return tst("Login dikunci sem
  S.loginTries=0;S.role="O";S.cashier=null;S.pin="";go(act().length?"ringkas":"produk",window.lastEv)}
 async function cashierLogin(){if(Date.now()<S.lockedUntil)return tst("Login dikunci sementara.");const user=$("#cashier-user").value.trim(),pass=$("#cashier-pass").value,c=(S.cfg.cashiers||[]).find(x=>x.username===user);
  if(!c||c.is_active===false||!c.password_hash)return cashierFail();
- if(!/^\$(2y|2b|argon2i|argon2id)\$/.test(c.password_hash))return cashierFail();
- try{const r=await fetch((S.cfg.authBaseUrl||"")+"/auth/cashier/verify",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","X-CSRF-TOKEN":S.cfg.csrfToken||""},body:JSON.stringify({username:user,password:pass})});if(!r.ok)throw Error();if(!(await r.json()).valid)throw Error();S.loginTries=0;S.role="K";S.cashier=c;go("kasir",window.lastEv)}catch{cashierFail()}}
+ if(!/^\$2[aby]\$\d{2}\$/.test(c.password_hash)||typeof bcrypt==="undefined")return cashierFail();
+ try{if(!(await bcrypt.compare(pass,c.password_hash)))throw Error();S.loginTries=0;S.role="K";S.cashier=c;go("kasir",window.lastEv)}catch{cashierFail()}}
 function cashierFail(){S.loginTries++;if(S.loginTries>=5)S.lockedUntil=Date.now()+30000;tst("Login kasir gagal.")}
 const A={
   lr:i=>{S.lr=i;S.pin="";paint2()},cashierLogin,
