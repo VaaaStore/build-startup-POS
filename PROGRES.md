@@ -31,6 +31,7 @@
     - [x] Google OAuth hardening dasar: verified email, valid subject/email, rate limit callback, session regeneration
     - [x] Snapshot immutable saat build: JSON + SHA-256, ownership, entitlement reservation, riwayat/status build
     - [ ] Dashboard build control
+    - [x] Phase 2A: Developer panel, premium activation/renewal/deactivation, 30-day period, audit log, server-side developer middleware
 - [/] Phase 3: APK template & local POS
     - [x] Menyalin template POS lama ke `pos-template/`
     - [x] Menetapkan metadata template: Android minimum API 29 (Android 10), schema config v1
@@ -69,5 +70,5 @@ Keputusan produk:
 - Premium berlaku 30 hari sejak aktivasi.
 - Free quota berlaku 1 build per akun Google.
 
-Validasi terakhir: XAMPP PHP 8.2 PHPUnit 24 tests, 79 assertions — PASS. Entitlement reservation tests mencakup free, premium 20, developer unlimited, starts/expires, failure release, dan duplicate reservation. Node snapshot tests dan syntax checks — PASS. Foto offline serta verifikasi hash kasir offline masih terbuka.
+Validasi terakhir: XAMPP PHP 8.2 PHPUnit 31 tests, 100 assertions — PASS. Phase 2A developer authorization, premium lifecycle, 30-day period, quota display, dan audit log sudah diuji. Foto offline serta verifikasi hash kasir offline masih terbuka.
 

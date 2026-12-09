@@ -11,6 +11,7 @@ use App\Http\Controllers\OwnerSettingsController;
 use App\Services\UserRoleService;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\BuildController;
+use App\Http\Controllers\DeveloperController;
 use Illuminate\Support\Facades\RateLimiter;
 
 Route::get('/', function () {
@@ -35,6 +36,10 @@ Route::get('/auth/google/callback', function (GoogleAuthController $controller) 
 })->middleware('throttle:10,1')->name('auth.google.callback');
 
 Route::middleware(['auth'])->group(function () {
+    Route::middleware('developer')->prefix('developer')->name('developer.')->group(function () {
+        Route::get('/', [DeveloperController::class, 'index'])->name('index');
+        Route::put('/users/{user}/premium', [DeveloperController::class, 'updatePremium'])->name('premium.update');
+    });
     Route::get('/dashboard', function () {
         $user = Auth::user();
         $store = $user->stores()->first();

@@ -89,7 +89,9 @@
             <div class="card">
                 <h3>Kuota Build APK Anda</h3>
                 <p>Status: <b>{{ $user->effectiveRole() }}</b></p>
-                @if($entitlement->status === 'free')
+                @if($user->effectiveRole() === 'DEVELOPER')
+                    <p>Developer: unlimited build</p>
+                @elseif(!$entitlement || $entitlement->status === 'free')
                     <p>Sisa Kuota: <b>{{ 1 - $entitlement->lifetime_used }}</b> (1 kali build seumur hidup)</p>
                 @else
                     <p>Sisa Kuota Bulan Ini: <b>{{ $entitlement->monthly_limit - $entitlement->monthly_used }}</b> dari {{ $entitlement->monthly_limit }} build</p>

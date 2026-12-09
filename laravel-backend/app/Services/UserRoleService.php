@@ -19,6 +19,7 @@ class UserRoleService
 
         $entitlement = $user->entitlement;
         if ($entitlement?->status === 'premium' &&
+            (!$entitlement->starts_at || now()->greaterThanOrEqualTo($entitlement->starts_at)) &&
             (!$entitlement->expires_at || now()->lessThanOrEqualTo($entitlement->expires_at))) {
             return 'PREMIUM';
         }
